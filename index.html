@@ -1,21 +1,23 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
 <title>سایت هدف | هر روز یک قدم جلوتر</title>
 <meta name="description" content="سایت هدف؛ هدف‌های روزانه، بازی آنلاین و ابزارهای کاربردی.">
 <meta name="keywords" content="سایت هدف, هدف روزانه, بازی آنلاین, ابزار آنلاین">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#07090f">
+
 <link rel="canonical" href="https://hadaf.site/">
+<link rel="manifest" href="./manifest.json">
+
 <meta property="og:title" content="سایت هدف | هر روز یک قدم جلوتر">
 <meta property="og:description" content="هدف روزانه بساز، پیشرفت کن و بازی کن.">
 <meta property="og:image" content="https://hadaf.site/logo.png">
 <meta property="og:url" content="https://hadaf.site/">
 <meta property="og:type" content="website">
-<link rel="manifest" href="./manifest.json">
 
 <style>
 :root {
@@ -66,7 +68,7 @@ button {
     align-items:center;
     justify-content:space-between;
     gap:15px;
-    margin-bottom:25px;
+    margin-bottom:30px;
     direction:ltr;
 }
 
@@ -138,60 +140,6 @@ button {
     white-space:nowrap;
     overflow:hidden;
     text-overflow:ellipsis;
-}
-
-/* Rebuild announcement */
-
-.rebuild-notice {
-    position:relative;
-    overflow:hidden;
-    padding:19px;
-    margin-bottom:25px;
-    border-radius:21px;
-    border:1px solid rgba(103,88,255,.28);
-    background:
-        radial-gradient(circle at 100% 0%,rgba(103,88,255,.24),transparent 55%),
-        linear-gradient(135deg,#17152e,#101321);
-    box-shadow:0 12px 35px rgba(0,0,0,.22);
-}
-
-.rebuild-top {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-}
-
-.rebuild-label {
-    color:#bdb5ff;
-    font-size:10px;
-    font-weight:bold;
-}
-
-.rebuild-close {
-    width:30px;
-    height:30px;
-    border:1px solid rgba(255,255,255,.10);
-    border-radius:10px;
-    color:#aaa;
-    background:rgba(255,255,255,.05);
-    cursor:pointer;
-    font-size:17px;
-}
-
-.rebuild-notice h2 {
-    margin:13px 0 8px;
-    font-size:20px;
-}
-
-.rebuild-notice p {
-    margin:0;
-    color:#b4b5c7;
-    font-size:12px;
-    line-height:2;
-}
-
-.rebuild-notice strong {
-    color:#a99fff;
 }
 
 /* Hero */
@@ -484,23 +432,6 @@ button {
     font-size:23px;
 }
 
-/* Hadaf Meet */
-
-.meet-card {
-    background:
-        radial-gradient(circle at 0% 100%,rgba(59,130,246,.13),transparent 55%),
-        radial-gradient(circle at 100% 0%,rgba(103,88,255,.12),transparent 55%),
-        var(--card);
-    border-color:rgba(103,88,255,.18);
-}
-
-.meet-icon {
-    color:#b8d5ff;
-    background:rgba(59,130,246,.12);
-    border-color:rgba(59,130,246,.18);
-    font-size:22px;
-}
-
 /* About */
 
 .about {
@@ -531,6 +462,12 @@ button {
     background:rgba(239,68,68,.045);
     cursor:pointer;
     font-size:11px;
+}
+
+.download-button {
+    border-color:rgba(103,88,255,.2);
+    color:#c9c3ff;
+    background:rgba(103,88,255,.08);
 }
 
 footer {
@@ -685,31 +622,6 @@ footer {
     </div>
 
 </header>
-
-<!-- اعلامیه بازسازی -->
-
-<section class="rebuild-notice" id="rebuildNotice">
-
-    <div class="rebuild-top">
-        <span class="rebuild-label">🚀 اطلاعیه رسمی هدف</span>
-
-        <button
-            class="rebuild-close"
-            onclick="closeRebuildNotice()"
-            aria-label="بستن اطلاعیه"
-        >×</button>
-    </div>
-
-    <h2>هدف در حال بازسازی است!</h2>
-
-    <p>
-        ما در حال بازسازی و ارتقای هدف هستیم تا با امکانات جدید،
-        طراحی بهتر و تجربه‌ای سریع‌تر دوباره در کنار شما باشیم.
-        <br>
-        <strong>نسخه جدید هدف به‌زودی آماده می‌شود 💜</strong>
-    </p>
-
-</section>
 
 <section class="hero">
 
@@ -866,22 +778,6 @@ footer {
             <div class="goal-arrow">‹</div>
         </div>
 
-        <!-- Hadaf Meet -->
-
-        <div class="tool-card meet-card" onclick="goTo('meet.html')">
-
-            <div class="tool-info">
-                <div class="tool-icon meet-icon">🎥</div>
-
-                <div>
-                    <div class="tool-title">جلسه آنلاین</div>
-                    <div class="tool-sub">ساخت جلسه و تماس تصویری</div>
-                </div>
-            </div>
-
-            <div class="goal-arrow">‹</div>
-        </div>
-
     </div>
 </section>
 
@@ -895,7 +791,7 @@ footer {
         ابزارهای کاربردی آنلاینه.
     </p>
 
-    <button class="logout" onclick="location.href='download.html'">
+    <button class="logout download-button" onclick="location.href='download.html'">
         📱 دانلود اپلیکیشن هدف
     </button>
 
@@ -952,7 +848,7 @@ footer {
 
 <script>
 
-/* API */
+/* Hadaf API V2 */
 
 const API_URL =
 "https://script.google.com/macros/s/AKfycbxA6cb5J_oVT-qqsEqfPhTIHT6H9uqIWAzs0lRqA64sfpZ9ElmcjzVbBCFkf1Q5GGrihQ/exec";
@@ -961,27 +857,27 @@ const API_URL =
 
 function getUser() {
     try {
-        const saved = localStorage.getItem("hadafUser");
-        return saved ? JSON.parse(saved) : null;
+        const user = JSON.parse(
+            localStorage.getItem("hadafUser") || "null"
+        );
+
+        return user && typeof user === "object" ? user : null;
+
     } catch(error) {
         return null;
     }
 }
 
-function getEmail() {
+function getAccessToken() {
     const user = getUser();
-
-    if (!user || !user.email) {
-        return "";
-    }
-
-    return String(user.email).trim().toLowerCase();
+    return user?.access_token || "";
 }
 
 /* ACCOUNT */
 
 function showAccount() {
     const user = getUser();
+
     const name = document.getElementById("accountName");
     const logoutButton = document.getElementById("logoutButton");
 
@@ -991,7 +887,12 @@ function showAccount() {
         return;
     }
 
-    name.textContent = user.username || user.name || "کاربر هدف";
+    name.textContent =
+        user.username ||
+        user.display_name ||
+        user.name ||
+        "کاربر هدف";
+
     logoutButton.style.display = "block";
 }
 
@@ -1003,7 +904,12 @@ function goAccount() {
         return;
     }
 
-    const name = user.username || user.name || "دوست هدف";
+    const name =
+        user.username ||
+        user.display_name ||
+        user.name ||
+        "دوست هدف";
+
     document.getElementById("accountName").textContent =
         "سلام " + name + " 👋";
 }
@@ -1013,89 +919,144 @@ function logout() {
     location.href = "login.html";
 }
 
-/* API CALL */
+/* API REQUEST */
 
 async function callAPI(data) {
+
+    const accessToken = getAccessToken();
+
+    if (!accessToken) {
+        throw new Error("برای دریافت اطلاعات ابتدا وارد حساب شو.");
+    }
+
     const response = await fetch(API_URL, {
         method:"POST",
+
         headers:{
-            "Content-Type":"text/plain;charset=utf-8"
+            "Content-Type":"text/plain;charset=UTF-8"
         },
-        body:JSON.stringify(data)
+
+        body:JSON.stringify({
+            ...data,
+            access_token:accessToken
+        }),
+
+        cache:"no-store",
+        redirect:"follow"
     });
 
-    return await response.json();
+    const text = await response.text();
+
+    if (!response.ok) {
+        throw new Error("خطای HTTP " + response.status);
+    }
+
+    if (!text.trim()) {
+        throw new Error("پاسخ API خالی است.");
+    }
+
+    let result;
+
+    try {
+        result = JSON.parse(text);
+    } catch(error) {
+        throw new Error("پاسخ API قابل خواندن نیست.");
+    }
+
+    if (!result || (result.success !== true && result.success !== "true")) {
+        throw new Error(
+            result?.message ||
+            result?.error ||
+            "دریافت اطلاعات ناموفق بود."
+        );
+    }
+
+    return result;
 }
 
-/* GOAL */
+/* GOALS */
+
+function extractGoals(result) {
+
+    if (Array.isArray(result.data)) {
+        return result.data;
+    }
+
+    if (Array.isArray(result.data?.goals)) {
+        return result.data.goals;
+    }
+
+    if (Array.isArray(result.goals)) {
+        return result.goals;
+    }
+
+    return [];
+}
 
 async function loadGoal() {
+
     const goalName = document.getElementById("goalName");
     const streak = document.getElementById("streak");
     const bestStreak = document.getElementById("bestStreak");
     const totalDays = document.getElementById("totalDays");
 
-    const email = getEmail();
+    const user = getUser();
 
-    if (!email) {
+    if (!user || !getAccessToken()) {
         goalName.textContent = "برای ساخت هدف وارد حساب شو";
+
         streak.textContent = "0";
         bestStreak.textContent = "0";
         totalDays.textContent = "0";
+
         return;
     }
 
     try {
+
         const result = await callAPI({
-            action:"getGoal",
-            email:email
+            action:"getGoals"
         });
 
-        if (!result || !result.success || !result.goal) {
+        const goals = extractGoals(result);
+
+        if (!goals.length) {
             goalName.textContent = "هنوز هدفی نساختی";
+
             streak.textContent = "0";
             bestStreak.textContent = "0";
             totalDays.textContent = "0";
+
             return;
         }
 
-        const goal = result.goal;
+        const goal = goals[0];
 
         goalName.textContent =
-            goal.goal || goal.name || "هدف من";
+            goal.title ||
+            goal.name ||
+            goal.goal ||
+            "هدف من";
 
-        streak.textContent = Number(goal.streak || 0);
-        bestStreak.textContent = Number(goal.bestStreak || 0);
-        totalDays.textContent = Number(goal.totalDays || 0);
+        streak.textContent =
+            Number(goal.streak || goal.current_streak || 0);
+
+        bestStreak.textContent =
+            Number(goal.bestStreak || goal.best_streak || 0);
+
+        totalDays.textContent =
+            Number(goal.totalDays || goal.total_days || 0);
 
     } catch(error) {
+
+        console.error("Hadaf Goals API:", error);
+
         goalName.textContent = "مشکل در دریافت هدف";
-        console.error(error);
+
+        streak.textContent = "0";
+        bestStreak.textContent = "0";
+        totalDays.textContent = "0";
     }
-}
-
-/* REBUILD NOTICE */
-
-function closeRebuildNotice() {
-    const notice = document.getElementById("rebuildNotice");
-
-    if (notice) {
-        notice.style.display = "none";
-    }
-
-    try {
-        localStorage.setItem("hadafRebuildNoticeClosed","yes");
-    } catch(error) {}
-}
-
-function loadRebuildNotice() {
-    try {
-        if (
-            localStorage.getItem("hadafRebuildNoticeClosed") === "yes"
-        ) {
-            document.getElementById("rebuildNotice").style.display = "none";
-        }
-    } catch(error) {}
 }
 
 /* NAVIGATION */
@@ -1113,6 +1074,7 @@ function openResalat() {
 }
 
 function goHome() {
+
     window.scrollTo({
         top:0,
         behavior:"smooth"
@@ -1122,11 +1084,10 @@ function goHome() {
 }
 
 function scrollToSection(id) {
+
     const section = document.getElementById(id);
 
-    if (!section) {
-        return;
-    }
+    if (!section) return;
 
     section.scrollIntoView({
         behavior:"smooth",
@@ -1138,6 +1099,7 @@ function scrollToSection(id) {
 }
 
 function setActiveNav(index) {
+
     const items = document.querySelectorAll(".nav-item");
 
     items.forEach(function(item) {
@@ -1152,19 +1114,24 @@ function setActiveNav(index) {
 /* START */
 
 document.addEventListener("DOMContentLoaded",function() {
+
     showAccount();
     loadGoal();
-    loadRebuildNotice();
+
 });
 
 /* PWA */
 
 if ("serviceWorker" in navigator) {
+
     window.addEventListener("load",() => {
+
         navigator.serviceWorker.register("./sw.js")
         .then(() => console.log("Hadaf PWA فعال شد"))
         .catch(error => console.error("خطای PWA:",error));
+
     });
+
 }
 
 </script>
