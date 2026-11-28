@@ -1,236 +1,703 @@
-
-<!DOCTYPE html>
+v<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Hadaf City: Tehran</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#101820;font-family:tahoma;touch-action:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:#101820;font-family:tahoma,Arial;touch-action:none}
 canvas{display:block}
-#info{position:fixed;top:14px;left:14px;z-index:5;color:white;background:#101820dd;padding:12px 15px;border-radius:12px;font-size:14px;pointer-events:none}
-#joystick{position:fixed;left:28px;bottom:30px;width:130px;height:130px;border-radius:50%;background:#202b40aa;border:2px solid #ffffff55;z-index:5;touch-action:none}
-#stick{position:absolute;width:54px;height:54px;border-radius:50%;background:#6758ff;border:2px solid #ffffff99;left:36px;top:36px;pointer-events:none}
-#run{position:fixed;right:28px;bottom:45px;width:76px;height:76px;border-radius:50%;border:2px solid #ffffff88;background:#6758ff;color:white;font-size:15px;z-index:5;touch-action:none}
-#hint{position:fixed;right:15px;top:90px;color:white;background:#10182099;padding:9px;border-radius:9px;font-size:11px;pointer-events:none}
+
+#info{
+ position:fixed;top:14px;left:14px;z-index:5;
+ color:white;background:#101820dd;padding:12px 15px;
+ border-radius:12px;font-size:14px;pointer-events:none;
+ line-height:1.8
+}
+#status{
+ position:fixed;top:105px;left:14px;z-index:5;
+ color:#fff;background:#101820cc;padding:9px 12px;
+ border-radius:9px;font-size:11px;pointer-events:none;
+ max-width:230px;line-height:1.7
+}
+#joystick{
+ position:fixed;left:28px;bottom:30px;width:130px;height:130px;
+ border-radius:50%;background:#202b40aa;
+ border:2px solid #ffffff55;z-index:5;touch-action:none
+}
+#stick{
+ position:absolute;width:54px;height:54px;border-radius:50%;
+ background:#6758ff;border:2px solid #ffffff99;
+ left:36px;top:36px;pointer-events:none
+}
+#run{
+ position:fixed;right:28px;bottom:45px;width:76px;height:76px;
+ border-radius:50%;border:2px solid #ffffff88;
+ background:#6758ff;color:white;font-size:15px;
+ z-index:5;touch-action:none
+}
+#hint{
+ position:fixed;right:15px;top:14px;color:white;
+ background:#10182099;padding:9px;border-radius:9px;
+ font-size:11px;pointer-events:none;line-height:1.8
+}
+#loading{
+ position:fixed;inset:0;z-index:10;display:flex;
+ align-items:center;justify-content:center;
+ background:#101820;color:white;text-align:center;
+ padding:25px;font-size:16px;line-height:2
+}
 </style>
 </head>
+
 <body>
-<div id="info">🏙️ Hadaf City: Tehran<br><small>MISSION 001 | گشت در شهر</small></div>
-<div id="hint">برای چرخاندن دوربین<br>صفحه را بکش</div>
-<div id="joystick"><div id="stick"></div></div>
+
+<div id="info">
+ 🏙️ Hadaf City: Tehran<br>
+ <small>MISSION 001 | گشت در شهر</small>
+</div>
+
+<div id="status">در حال آماده‌سازی شهر...</div>
+
+<div id="hint">
+ برای چرخاندن دوربین<br>
+ صفحه را بکش
+</div>
+
+<div id="joystick">
+ <div id="stick"></div>
+</div>
+
 <button id="run">⚡ دویدن</button>
 
+<div id="loading">
+ <div>
+  <h2>🏙️ Hadaf City</h2>
+  در حال بارگذاری شهرک آزادی...
+ </div>
+</div>
+
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x9abbd0);
-scene.fog=new THREE.Fog(0x9abbd0,75,210);
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,400);
-const renderer=new THREE.WebGLRenderer({antialias:true});
+import { GLTFLoader } from
+'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
+
+
+// ===============================
+// تنظیمات اصلی
+// ===============================
+
+const CITY_FILE = './hadaf-city-shahrak-azadi-building-massing.glb';
+
+const scene = new THREE.Scene();
+
+scene.background = new THREE.Color(0x9abbd0);
+scene.fog = new THREE.Fog(0x9abbd0, 160, 430);
+
+const camera = new THREE.PerspectiveCamera(
+ 65, innerWidth / innerHeight, 0.1, 1000
+);
+
+const renderer = new THREE.WebGLRenderer({
+ antialias:true,
+ powerPreference:'high-performance'
+});
+
 renderer.setSize(innerWidth,innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.1;
+
 document.body.appendChild(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0xffffff,0x68715f,2));
 
-const sun=new THREE.DirectionalLight(0xffedcf,2.5);
-sun.position.set(-35,65,35);
+// ===============================
+// نورپردازی
+// ===============================
+
+scene.add(new THREE.HemisphereLight(
+ 0xeaf5ff,0x59634e,2.1
+));
+
+const sun = new THREE.DirectionalLight(0xffedcf,2.5);
+
+sun.position.set(-70,100,60);
 sun.castShadow=true;
-sun.shadow.mapSize.set(1024,1024);
+sun.shadow.mapSize.set(2048,2048);
+
+sun.shadow.camera.left=-150;
+sun.shadow.camera.right=150;
+sun.shadow.camera.top=150;
+sun.shadow.camera.bottom=-150;
+
 scene.add(sun);
 
-function mat(color,rough=1){
- return new THREE.MeshStandardMaterial({color,roughness:rough});
-}
-function cube(w,h,d,x,y,z,color){
- const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));
- m.position.set(x,y+h/2,z);
- m.castShadow=true;
- m.receiveShadow=true;
- scene.add(m);
- return m;
+
+// ===============================
+// ابزار ساخت متریال و اجسام
+// ===============================
+
+function material(color,roughness=0.85){
+ return new THREE.MeshStandardMaterial({
+  color,
+  roughness
+ });
 }
 
-// زمین
-const ground=new THREE.Mesh(
- new THREE.PlaneGeometry(250,250),
- mat(0x727766)
+function makePart(parent,geometry,mat,x,y,z){
+ const mesh=new THREE.Mesh(geometry,mat);
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ mesh.receiveShadow=true;
+ parent.add(mesh);
+ return mesh;
+}
+
+
+// ===============================
+// زمین شهر
+// ===============================
+
+const ground = new THREE.Mesh(
+ new THREE.PlaneGeometry(600,600),
+ material(0x777c6b)
 );
+
 ground.rotation.x=-Math.PI/2;
+ground.position.y=-0.08;
 ground.receiveShadow=true;
 scene.add(ground);
 
-// خیابان‌ها
-cube(15,.08,230,0,.04,0,0x292d32);
-cube(230,.08,15,0,.04,0,0x292d32);
-for(const x of [-9,9])cube(3,.2,230,x,.1,0,0xa5a19a);
-for(const z of [-9,9])cube(230,.2,3,0,.1,z,0xa5a19a);
 
-for(let i=-105;i<110;i+=10){
- cube(.15,.025,4,0,.1,i,0xf4e9c5);
- cube(4,.025,.15,i,.1,0,0xf4e9c5);
+// ===============================
+// جاده‌های پایه
+// توجه: این جاده‌ها موقت‌اند.
+// برای خیابان‌های واقعی باید داده ROADS
+// از فایل نقشه نیز وارد شود.
+// ===============================
+
+const roadMat=material(0x34383c);
+const lineMat=material(0xe6d9ad);
+
+function makeRoad(w,d,x,z){
+ const road=new THREE.Mesh(
+  new THREE.BoxGeometry(w,0.035,d),
+  roadMat
+ );
+ road.position.set(x,0,z);
+ road.receiveShadow=true;
+ scene.add(road);
 }
 
-// ساختمان‌ها
-const colors=[0xb9aa96,0xc2b8a5,0x9eaaa7,0xb5b0a5,0x9b9b91];
-for(let x=-52;x<=52;x+=17){
- for(let z=-52;z<=52;z+=17){
-  if(Math.abs(x)<13||Math.abs(z)<13)continue;
-  const w=10+Math.random()*3;
-  const d=10+Math.random()*3;
-  const h=12+Math.random()*22;
-  cube(w,h,d,x,0,z,colors[Math.floor(Math.random()*colors.length)]);
+makeRoad(11,360,0,0);
+makeRoad(360,11,0,0);
 
-  for(let yy=3;yy<h-2;yy+=3){
-   for(let xx=-w/2+1.5;xx<w/2-1;xx+=2.5){
-    const windowMesh=new THREE.Mesh(
-     new THREE.BoxGeometry(1.2,1.4,.08),
-     mat(0x456273,.3)
-    );
-    windowMesh.position.set(x+xx,yy,z-d/2-.05);
-    scene.add(windowMesh);
+for(let i=-170;i<=170;i+=12){
+ const line1=new THREE.Mesh(
+  new THREE.BoxGeometry(0.18,0.045,3.5),
+  lineMat
+ );
+ line1.position.set(0,0.025,i);
+ scene.add(line1);
+
+ const line2=new THREE.Mesh(
+  new THREE.BoxGeometry(3.5,0.045,0.18),
+  lineMat
+ );
+ line2.position.set(i,0.025,0);
+ scene.add(line2);
+}
+
+
+// ===============================
+// بارگذاری ساختمان‌های واقعی DXF
+// ===============================
+
+const cityGroup=new THREE.Group();
+scene.add(cityGroup);
+
+const loader=new GLTFLoader();
+
+const statusBox=document.getElementById('status');
+const loadingBox=document.getElementById('loading');
+
+loader.load(
+ CITY_FILE,
+
+ function(gltf){
+
+  const city=gltf.scene;
+
+  // فایل GLB از مختصات نقشه با محور Z ساخته شده.
+  // آن را به محور Y در Three.js تبدیل می‌کنیم.
+  city.rotation.x=-Math.PI/2;
+
+  // مقیاس افقی شهر را تنظیم می‌کنیم،
+  // اما ارتفاع ساختمان‌ها را حفظ می‌کنیم.
+  city.scale.set(0.075,0.075,1);
+
+  city.traverse(obj=>{
+   if(obj.isMesh){
+    obj.castShadow=true;
+    obj.receiveShadow=true;
+
+    if(obj.material){
+     obj.material.side=THREE.DoubleSide;
+    }
    }
-  }
- }
-}
+  });
 
-// درخت‌ها
-for(let i=-90;i<=90;i+=12){
- for(const x of [-11,11]){
-  const trunk=new THREE.Mesh(
-   new THREE.CylinderGeometry(.2,.3,2,8),mat(0x68472c)
-  );
-  trunk.position.set(x,1,i);
-  scene.add(trunk);
-  const leaves=new THREE.Mesh(
-   new THREE.SphereGeometry(1.5,10,8),mat(0x356b3c)
-  );
-  leaves.position.set(x,3,i);
-  scene.add(leaves);
- }
-}
+  cityGroup.add(city);
 
-// شخصیت
+  // شهر را در مرکز صحنه قرار می‌دهیم.
+  const box=new THREE.Box3().setFromObject(city);
+  const center=box.getCenter(new THREE.Vector3());
+
+  city.position.x-=center.x;
+  city.position.y-=box.min.y;
+  city.position.z-=center.z;
+
+  statusBox.innerHTML=
+   '✅ ساختمان‌های شهرک آزادی بارگذاری شدند.';
+
+  loadingBox.style.display='none';
+
+ },
+
+ undefined,
+
+ function(error){
+
+  console.error('GLB loading error:',error);
+
+  statusBox.innerHTML=
+   '❌ فایل شهر پیدا نشد! نام فایل و محل آن را بررسی کن.';
+
+  loadingBox.innerHTML=
+   '<div><h2>خطا در بارگذاری شهر</h2>'+
+   'فایل GLB باید کنار city.html باشد.<br>'+
+   'نام فایل:<br>'+
+   '<b>hadaf-city-shahrak-azadi-building-massing.glb</b>'+
+   '</div>';
+ }
+);
+
+
+// ===============================
+// ساخت آواتار سه‌بعدی
+// ===============================
+
 const player=new THREE.Group();
 scene.add(player);
 
-function part(parent,geometry,material,x,y,z){
- const m=new THREE.Mesh(geometry,material);
- m.position.set(x,y,z);
- m.castShadow=true;
- parent.add(m);
- return m;
+const avatar=new THREE.Group();
+player.add(avatar);
+
+const skin=material(0xc98e68);
+const skinLight=material(0xe0aa83);
+const hair=material(0x241b19);
+const hoodie=material(0x5146da);
+const hoodieDark=material(0x332c9d);
+const pants=material(0x242b3b);
+const shoes=material(0x15191e);
+const white=material(0xf4f4f4);
+const eyes=material(0x171717);
+const mouthMat=material(0x713d38);
+const sole=material(0x777777);
+
+
+// تنه و لباس
+
+makePart(
+ avatar,
+ new THREE.CapsuleGeometry(0.39,0.65,5,12),
+ hoodie,
+ 0,1.36,0
+);
+
+// هودی و کلاه پشت سر
+
+const hood=makePart(
+ avatar,
+ new THREE.SphereGeometry(0.36,16,12),
+ hoodieDark,
+ 0,1.93,0.17
+);
+
+hood.scale.set(1,1.1,0.65);
+
+
+// سر
+
+makePart(
+ avatar,
+ new THREE.SphereGeometry(0.29,24,20),
+ skin,
+ 0,2.15,0
+);
+
+// گردن
+
+makePart(
+ avatar,
+ new THREE.CylinderGeometry(0.12,0.13,0.2,12),
+ skin,
+ 0,1.91,0
+);
+
+
+// مو
+
+const hairTop=makePart(
+ avatar,
+ new THREE.SphereGeometry(0.3,20,14,0,Math.PI*2,0,Math.PI/1.8),
+ hair,
+ 0,2.29,0
+);
+
+hairTop.scale.set(1.05,0.8,1.02);
+
+// موی جلوی سر
+
+makePart(
+ avatar,
+ new THREE.BoxGeometry(0.36,0.12,0.12),
+ hair,
+ 0,2.36,-0.21
+);
+
+
+// گوش‌ها
+
+for(const side of [-1,1]){
+ makePart(
+  avatar,
+  new THREE.SphereGeometry(0.075,12,10),
+  skinLight,
+  side*0.29,2.15,0
+ );
 }
 
-const shirt=mat(0x252d48);
-const skin=mat(0xd5a27b);
-const trousers=mat(0x343a43);
-const shoes=mat(0x171717);
 
-part(player,new THREE.CylinderGeometry(.35,.43,.9,12),shirt,0,1.35,0);
-part(player,new THREE.SphereGeometry(.3,16,12),skin,0,2.05,0);
-part(player,new THREE.BoxGeometry(.65,.8,.38),trousers,0,.5,0);
-part(player,new THREE.BoxGeometry(.32,.15,.5),shoes,0,.1,-.05);
+// چشم‌ها
 
-const leftArm=part(player,new THREE.CylinderGeometry(.12,.15,.75,10),shirt,-.45,1.35,0);
-const rightArm=part(player,new THREE.CylinderGeometry(.12,.15,.75,10),shirt,.45,1.35,0);
+for(const side of [-1,1]){
 
-// کنترل جوی‌استیک
+ makePart(
+  avatar,
+  new THREE.SphereGeometry(0.035,12,10),
+  white,
+  side*0.105,2.18,-0.265
+ );
+
+ makePart(
+  avatar,
+  new THREE.SphereGeometry(0.019,10,8),
+  eyes,
+  side*0.105,2.18,-0.294
+ );
+}
+
+
+// بینی
+
+makePart(
+ avatar,
+ new THREE.SphereGeometry(0.045,12,10),
+ skinLight,
+ 0,2.11,-0.285
+);
+
+
+// دهان
+
+makePart(
+ avatar,
+ new THREE.BoxGeometry(0.09,0.018,0.025),
+ mouthMat,
+ 0,2.045,-0.278
+);
+
+
+// جیب جلوی هودی
+
+makePart(
+ avatar,
+ new THREE.BoxGeometry(0.38,0.2,0.045),
+ hoodieDark,
+ 0,1.17,-0.36
+);
+
+
+// زیپ هودی
+
+makePart(
+ avatar,
+ new THREE.BoxGeometry(0.018,0.72,0.025),
+ material(0xb8b8d8),
+ 0,1.4,-0.39
+);
+
+
+// شلوار و پاها
+
+const leftLeg=new THREE.Group();
+const rightLeg=new THREE.Group();
+
+leftLeg.position.set(-0.19,0.83,0);
+rightLeg.position.set(0.19,0.83,0);
+
+avatar.add(leftLeg,rightLeg);
+
+for(const leg of [leftLeg,rightLeg]){
+
+ makePart(
+  leg,
+  new THREE.CapsuleGeometry(0.145,0.58,4,10),
+  pants,
+  0,-0.27,0
+ );
+
+ makePart(
+  leg,
+  new THREE.BoxGeometry(0.27,0.13,0.43),
+  shoes,
+  0,-0.68,-0.1
+ );
+
+ makePart(
+  leg,
+  new THREE.BoxGeometry(0.28,0.045,0.44),
+  sole,
+  0,-0.75,-0.1
+ );
+}
+
+
+// بازوها
+
+const leftArm=new THREE.Group();
+const rightArm=new THREE.Group();
+
+leftArm.position.set(-0.43,1.65,0);
+rightArm.position.set(0.43,1.65,0);
+
+avatar.add(leftArm,rightArm);
+
+for(const arm of [leftArm,rightArm]){
+
+ makePart(
+  arm,
+  new THREE.CapsuleGeometry(0.12,0.48,5,10),
+  hoodie,
+  0,-0.28,0
+ );
+
+ makePart(
+  arm,
+  new THREE.SphereGeometry(0.115,12,10),
+  skin,
+  0,-0.57,0
+ );
+}
+
+
+// کوله‌پشتی
+
+makePart(
+ avatar,
+ new THREE.BoxGeometry(0.43,0.55,0.19),
+ material(0x202735),
+ 0,1.38,0.4
+);
+
+
+// ارتفاع شخصیت حدود ۲.۵ واحد است.
+
+player.position.set(0,0,20);
+
+
+// ===============================
+// کنترل لمسی
+// ===============================
+
 const joystick=document.getElementById('joystick');
 const stick=document.getElementById('stick');
 const runButton=document.getElementById('run');
 
-let joyX=0,joyY=0,run=false;
+let joyX=0;
+let joyY=0;
+let run=false;
+
 let joyPointer=null;
-let cameraYaw=0;
-let cameraPitch=.22;
 let cameraPointer=null;
-let lastX=0,lastY=0;
+
+let cameraYaw=0;
+let cameraPitch=0.22;
+
+let lastX=0;
+let lastY=0;
 
 function updateJoystick(e){
- const r=joystick.getBoundingClientRect();
- const cx=r.left+r.width/2;
- const cy=r.top+r.height/2;
+
+ const rect=joystick.getBoundingClientRect();
+
+ const cx=rect.left+rect.width/2;
+ const cy=rect.top+rect.height/2;
+
  let dx=e.clientX-cx;
  let dy=e.clientY-cy;
+
  const max=42;
  const length=Math.hypot(dx,dy);
- if(length>max){dx=dx/length*max;dy=dy/length*max;}
+
+ if(length>max){
+  dx=dx/length*max;
+  dy=dy/length*max;
+ }
+
  joyX=dx/max;
  joyY=dy/max;
+
  stick.style.left=(36+dx)+'px';
  stick.style.top=(36+dy)+'px';
 }
 
 joystick.addEventListener('pointerdown',e=>{
+
  e.preventDefault();
+
  joyPointer=e.pointerId;
  joystick.setPointerCapture(e.pointerId);
+
  updateJoystick(e);
 });
+
 joystick.addEventListener('pointermove',e=>{
- if(e.pointerId===joyPointer)updateJoystick(e);
+
+ if(e.pointerId===joyPointer){
+  updateJoystick(e);
+ }
 });
+
 function stopJoystick(e){
+
  if(e.pointerId!==joyPointer)return;
+
  joyPointer=null;
- joyX=0;joyY=0;
+ joyX=0;
+ joyY=0;
+
  stick.style.left='36px';
  stick.style.top='36px';
 }
+
 joystick.addEventListener('pointerup',stopJoystick);
 joystick.addEventListener('pointercancel',stopJoystick);
 
-runButton.addEventListener('pointerdown',e=>{
- e.preventDefault();run=true;
-});
-runButton.addEventListener('pointerup',()=>run=false);
-runButton.addEventListener('pointercancel',()=>run=false);
-runButton.addEventListener('pointerleave',()=>run=false);
 
-// چرخش دوربین با کشیدن انگشت
+// دکمه دویدن
+
+runButton.addEventListener('pointerdown',e=>{
+ e.preventDefault();
+ run=true;
+});
+
+function stopRun(){
+ run=false;
+}
+
+runButton.addEventListener('pointerup',stopRun);
+runButton.addEventListener('pointercancel',stopRun);
+runButton.addEventListener('pointerleave',stopRun);
+
+
+// ===============================
+// کنترل دوربین
+// ===============================
+
 renderer.domElement.addEventListener('pointerdown',e=>{
- if(e.clientX<innerWidth*.35)return;
+
+ if(e.clientX<innerWidth*0.35)return;
+
  cameraPointer=e.pointerId;
+
  lastX=e.clientX;
  lastY=e.clientY;
+
  renderer.domElement.setPointerCapture(e.pointerId);
 });
+
 renderer.domElement.addEventListener('pointermove',e=>{
+
  if(e.pointerId!==cameraPointer)return;
+
  const dx=e.clientX-lastX;
  const dy=e.clientY-lastY;
- cameraYaw-=dx*.006;
- cameraPitch=Math.max(-.05,Math.min(.8,cameraPitch+dy*.004));
+
+ cameraYaw-=dx*0.006;
+
+ cameraPitch=Math.max(
+  -0.05,
+  Math.min(0.85,cameraPitch+dy*0.004)
+ );
+
  lastX=e.clientX;
  lastY=e.clientY;
 });
+
 function stopCamera(e){
- if(e.pointerId===cameraPointer)cameraPointer=null;
+
+ if(e.pointerId===cameraPointer){
+  cameraPointer=null;
+ }
 }
+
 renderer.domElement.addEventListener('pointerup',stopCamera);
 renderer.domElement.addEventListener('pointercancel',stopCamera);
 
-// کیبورد
-const keyboard={};
-addEventListener('keydown',e=>keyboard[e.key.toLowerCase()]=true);
-addEventListener('keyup',e=>keyboard[e.key.toLowerCase()]=false);
 
-// حلقه بازی
+// ===============================
+// کیبورد کامپیوتر
+// ===============================
+
+const keyboard={};
+
+addEventListener('keydown',e=>{
+ keyboard[e.key.toLowerCase()]=true;
+});
+
+addEventListener('keyup',e=>{
+ keyboard[e.key.toLowerCase()]=false;
+});
+
+
+// ===============================
+// حرکت و انیمیشن
+// ===============================
+
 const clock=new THREE.Clock();
+
 const desiredCamera=new THREE.Vector3();
 const target=new THREE.Vector3();
 const move=new THREE.Vector3();
 
+let walkTime=0;
+
 function animate(){
+
  requestAnimationFrame(animate);
- const dt=Math.min(clock.getDelta(),.04);
+
+ const dt=Math.min(clock.getDelta(),0.04);
 
  let forward=-joyY;
  let side=joyX;
@@ -240,10 +707,13 @@ function animate(){
  if(keyboard.a||keyboard.arrowleft)side=-1;
  if(keyboard.d||keyboard.arrowright)side=1;
 
- const speed=(run||keyboard.shift)?11:5;
+ const isRunning=run||keyboard.shift;
+
+ const speed=isRunning?12:5;
 
  const forwardX=-Math.sin(cameraYaw);
  const forwardZ=-Math.cos(cameraYaw);
+
  const rightX=Math.cos(cameraYaw);
  const rightZ=-Math.sin(cameraYaw);
 
@@ -255,34 +725,109 @@ function animate(){
 
  if(move.length()>1)move.normalize();
 
- if(move.length()>.05){
+ const moving=move.length()>0.05;
+
+ if(moving){
+
   player.position.addScaledVector(move,speed*dt);
-  player.rotation.y=Math.atan2(move.x,move.z)+Math.PI;
+
+  // شخصیت به جهت حرکت نگاه می‌کند.
+  player.rotation.y=Math.atan2(-move.x,-move.z);
+
+  // انیمیشن راه رفتن و دویدن
+  walkTime+=dt*(isRunning?13:8);
+
+  const swing=Math.sin(walkTime);
+
+  leftLeg.rotation.x=swing*0.55;
+  rightLeg.rotation.x=-swing*0.55;
+
+  leftArm.rotation.x=-swing*0.48;
+  rightArm.rotation.x=swing*0.48;
+
+  avatar.position.y=Math.abs(Math.sin(walkTime*2))*
+   (isRunning?0.09:0.045);
+
+ }else{
+
+  // حالت ایستادن
+  leftLeg.rotation.x=THREE.MathUtils.damp(
+   leftLeg.rotation.x,0,10,dt
+  );
+
+  rightLeg.rotation.x=THREE.MathUtils.damp(
+   rightLeg.rotation.x,0,10,dt
+  );
+
+  leftArm.rotation.x=THREE.MathUtils.damp(
+   leftArm.rotation.x,0,10,dt
+  );
+
+  rightArm.rotation.x=THREE.MathUtils.damp(
+   rightArm.rotation.x,0,10,dt
+  );
+
+  avatar.position.y=THREE.MathUtils.damp(
+   avatar.position.y,0,5,dt
+  );
+
+  // نفس کشیدن آرام
+  avatar.scale.y=1+Math.sin(clock.elapsedTime*2)*0.008;
  }
 
- // دوربین پشت شخصیت
+ // محدودیت حرکت موقت برای محدوده بازی
+ player.position.x=THREE.MathUtils.clamp(
+  player.position.x,-170,170
+ );
+
+ player.position.z=THREE.MathUtils.clamp(
+  player.position.z,-170,170
+ );
+
+
+ // ===============================
+ // دوربین سوم شخص
+ // ===============================
+
  const distance=8;
+
  const horizontal=distance*Math.cos(cameraPitch);
+
  desiredCamera.set(
   player.position.x+Math.sin(cameraYaw)*horizontal,
   player.position.y+3+distance*Math.sin(cameraPitch),
   player.position.z+Math.cos(cameraYaw)*horizontal
  );
 
- camera.position.lerp(desiredCamera,.14);
- target.set(player.position.x,player.position.y+1.5,player.position.z);
+ camera.position.lerp(desiredCamera,0.14);
+
+ target.set(
+  player.position.x,
+  player.position.y+1.5,
+  player.position.z
+ );
+
  camera.lookAt(target);
 
  renderer.render(scene,camera);
 }
-camera.position.set(0,5,8);
+
+camera.position.set(0,5,30);
 animate();
 
+
+// ===============================
+// تغییر اندازه صفحه
+// ===============================
+
 addEventListener('resize',()=>{
+
  camera.aspect=innerWidth/innerHeight;
  camera.updateProjectionMatrix();
+
  renderer.setSize(innerWidth,innerHeight);
 });
+
 </script>
 </body>
 </html>
