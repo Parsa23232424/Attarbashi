@@ -1,4 +1,4 @@
-v<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -6,49 +6,130 @@ v<!DOCTYPE html>
 <title>Hadaf City: Tehran</title>
 
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{background:#101820;font-family:tahoma,Arial;touch-action:none}
-canvas{display:block}
+* {
+  box-sizing: border-box;
+}
 
-#info{
- position:fixed;top:14px;left:14px;z-index:5;
- color:white;background:#101820dd;padding:12px 15px;
- border-radius:12px;font-size:14px;pointer-events:none;
- line-height:1.8
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
-#status{
- position:fixed;top:105px;left:14px;z-index:5;
- color:#fff;background:#101820cc;padding:9px 12px;
- border-radius:9px;font-size:11px;pointer-events:none;
- max-width:230px;line-height:1.7
+
+body {
+  background: #101820;
+  font-family: Tahoma, Arial;
+  touch-action: none;
 }
-#joystick{
- position:fixed;left:28px;bottom:30px;width:130px;height:130px;
- border-radius:50%;background:#202b40aa;
- border:2px solid #ffffff55;z-index:5;touch-action:none
+
+canvas {
+  display: block;
 }
-#stick{
- position:absolute;width:54px;height:54px;border-radius:50%;
- background:#6758ff;border:2px solid #ffffff99;
- left:36px;top:36px;pointer-events:none
+
+#info {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 5;
+  color: white;
+  background: #101820dd;
+  padding: 12px 15px;
+  border-radius: 12px;
+  font-size: 14px;
+  pointer-events: none;
+  line-height: 1.8;
 }
-#run{
- position:fixed;right:28px;bottom:45px;width:76px;height:76px;
- border-radius:50%;border:2px solid #ffffff88;
- background:#6758ff;color:white;font-size:15px;
- z-index:5;touch-action:none
+
+#status {
+  position: fixed;
+  top: 105px;
+  left: 14px;
+  z-index: 5;
+  color: white;
+  background: #101820dd;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 11px;
+  max-width: 230px;
+  line-height: 1.8;
+  pointer-events: none;
 }
-#hint{
- position:fixed;right:15px;top:14px;color:white;
- background:#10182099;padding:9px;border-radius:9px;
- font-size:11px;pointer-events:none;line-height:1.8
+
+#hint {
+  position: fixed;
+  right: 15px;
+  top: 14px;
+  color: white;
+  background: #101820bb;
+  padding: 10px;
+  border-radius: 9px;
+  font-size: 11px;
+  pointer-events: none;
+  line-height: 1.8;
 }
-#loading{
- position:fixed;inset:0;z-index:10;display:flex;
- align-items:center;justify-content:center;
- background:#101820;color:white;text-align:center;
- padding:25px;font-size:16px;line-height:2
+
+#joystick {
+  position: fixed;
+  left: 28px;
+  bottom: 30px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: #202b40aa;
+  border: 2px solid #ffffff55;
+  z-index: 5;
+  touch-action: none;
+}
+
+#stick {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #6758ff;
+  border: 2px solid #ffffff99;
+  left: 36px;
+  top: 36px;
+  pointer-events: none;
+}
+
+#run {
+  position: fixed;
+  right: 28px;
+  bottom: 45px;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 2px solid #ffffff88;
+  background: #6758ff;
+  color: white;
+  font-size: 15px;
+  z-index: 5;
+  touch-action: none;
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #101820;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  font-size: 16px;
+  line-height: 2;
+}
+
+#loading h2 {
+  color: #887dff;
+}
+
+button {
+  font-family: Tahoma, Arial;
 }
 </style>
 </head>
@@ -56,29 +137,35 @@ canvas{display:block}
 <body>
 
 <div id="info">
- 🏙️ Hadaf City: Tehran<br>
- <small>MISSION 001 | گشت در شهر</small>
+  🏙️ Hadaf City: Tehran<br>
+  <small>MISSION 001 | گشت در شهرک آزادی</small>
 </div>
 
-<div id="status">در حال آماده‌سازی شهر...</div>
+<div id="status">
+  در حال آماده‌سازی شهر...
+</div>
 
 <div id="hint">
- برای چرخاندن دوربین<br>
- صفحه را بکش
+  🎮 کنترل‌ها<br>
+  سمت چپ: حرکت<br>
+  سمت راست: چرخش دوربین
 </div>
 
 <div id="joystick">
- <div id="stick"></div>
+  <div id="stick"></div>
 </div>
 
 <button id="run">⚡ دویدن</button>
 
 <div id="loading">
- <div>
-  <h2>🏙️ Hadaf City</h2>
-  در حال بارگذاری شهرک آزادی...
- </div>
+  <div>
+    <h2>🏙️ Hadaf City</h2>
+    در حال بارگذاری شهرک آزادی...
+    <br>
+    <small id="loadingProgress">لطفاً صبر کن</small>
+  </div>
 </div>
+
 
 <script type="module">
 
@@ -89,745 +176,911 @@ import { GLTFLoader } from
 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
 
 
-// ===============================
-// تنظیمات اصلی
-// ===============================
+// =====================================
+// 1. تنظیمات
+// =====================================
 
-const CITY_FILE = './hadaf-city-shahrak-azadi-building-massing.glb';
+const CITY_FILE =
+  './hadaf-city-shahrak-azadi-building-massing.glb';
 
 const scene = new THREE.Scene();
 
 scene.background = new THREE.Color(0x9abbd0);
-scene.fog = new THREE.Fog(0x9abbd0, 160, 430);
+
+scene.fog = new THREE.Fog(
+  0x9abbd0,
+  180,
+  450
+);
 
 const camera = new THREE.PerspectiveCamera(
- 65, innerWidth / innerHeight, 0.1, 1000
+  65,
+  innerWidth / innerHeight,
+  0.1,
+  1200
 );
 
 const renderer = new THREE.WebGLRenderer({
- antialias:true,
- powerPreference:'high-performance'
+  antialias: true,
+  powerPreference: 'high-performance'
 });
 
-renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.1;
+renderer.setSize(innerWidth, innerHeight);
+
+renderer.setPixelRatio(
+  Math.min(devicePixelRatio, 1.5)
+);
+
+renderer.shadowMap.enabled = true;
+
+renderer.shadowMap.type =
+  THREE.PCFSoftShadowMap;
+
+renderer.outputColorSpace =
+  THREE.SRGBColorSpace;
+
+renderer.toneMapping =
+  THREE.ACESFilmicToneMapping;
+
+renderer.toneMappingExposure = 1.1;
 
 document.body.appendChild(renderer.domElement);
 
 
-// ===============================
-// نورپردازی
-// ===============================
+// =====================================
+// 2. نورپردازی حرفه‌ای
+// =====================================
 
-scene.add(new THREE.HemisphereLight(
- 0xeaf5ff,0x59634e,2.1
-));
+const ambient = new THREE.HemisphereLight(
+  0xeaf5ff,
+  0x59634e,
+  2.1
+);
 
-const sun = new THREE.DirectionalLight(0xffedcf,2.5);
+scene.add(ambient);
 
-sun.position.set(-70,100,60);
-sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);
+const sun = new THREE.DirectionalLight(
+  0xffedcf,
+  2.5
+);
 
-sun.shadow.camera.left=-150;
-sun.shadow.camera.right=150;
-sun.shadow.camera.top=150;
-sun.shadow.camera.bottom=-150;
+sun.position.set(-70, 100, 60);
+
+sun.castShadow = true;
+
+sun.shadow.mapSize.set(2048, 2048);
+
+sun.shadow.camera.left = -180;
+sun.shadow.camera.right = 180;
+sun.shadow.camera.top = 180;
+sun.shadow.camera.bottom = -180;
 
 scene.add(sun);
 
 
-// ===============================
-// ابزار ساخت متریال و اجسام
-// ===============================
+// =====================================
+// 3. ابزار ساخت اجسام
+// =====================================
 
-function material(color,roughness=0.85){
- return new THREE.MeshStandardMaterial({
-  color,
-  roughness
- });
+function mat(color, roughness = 0.85) {
+
+  return new THREE.MeshStandardMaterial({
+    color,
+    roughness
+  });
+
 }
 
-function makePart(parent,geometry,mat,x,y,z){
- const mesh=new THREE.Mesh(geometry,mat);
- mesh.position.set(x,y,z);
- mesh.castShadow=true;
- mesh.receiveShadow=true;
- parent.add(mesh);
- return mesh;
+function part(
+  parent,
+  geometry,
+  material,
+  x,
+  y,
+  z
+) {
+
+  const mesh = new THREE.Mesh(
+    geometry,
+    material
+  );
+
+  mesh.position.set(x, y, z);
+
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+
+  parent.add(mesh);
+
+  return mesh;
+
 }
 
 
-// ===============================
-// زمین شهر
-// ===============================
+// =====================================
+// 4. زمین
+// =====================================
 
 const ground = new THREE.Mesh(
- new THREE.PlaneGeometry(600,600),
- material(0x777c6b)
+  new THREE.PlaneGeometry(600, 600),
+  mat(0x777c6b)
 );
 
-ground.rotation.x=-Math.PI/2;
-ground.position.y=-0.08;
-ground.receiveShadow=true;
+ground.rotation.x = -Math.PI / 2;
+
+ground.position.y = -0.1;
+
+ground.receiveShadow = true;
+
 scene.add(ground);
 
 
-// ===============================
-// جاده‌های پایه
-// توجه: این جاده‌ها موقت‌اند.
-// برای خیابان‌های واقعی باید داده ROADS
-// از فایل نقشه نیز وارد شود.
-// ===============================
+// =====================================
+// 5. ساختمان‌های واقعی شهرک آزادی
+// =====================================
 
-const roadMat=material(0x34383c);
-const lineMat=material(0xe6d9ad);
+const cityGroup = new THREE.Group();
 
-function makeRoad(w,d,x,z){
- const road=new THREE.Mesh(
-  new THREE.BoxGeometry(w,0.035,d),
-  roadMat
- );
- road.position.set(x,0,z);
- road.receiveShadow=true;
- scene.add(road);
-}
-
-makeRoad(11,360,0,0);
-makeRoad(360,11,0,0);
-
-for(let i=-170;i<=170;i+=12){
- const line1=new THREE.Mesh(
-  new THREE.BoxGeometry(0.18,0.045,3.5),
-  lineMat
- );
- line1.position.set(0,0.025,i);
- scene.add(line1);
-
- const line2=new THREE.Mesh(
-  new THREE.BoxGeometry(3.5,0.045,0.18),
-  lineMat
- );
- line2.position.set(i,0.025,0);
- scene.add(line2);
-}
-
-
-// ===============================
-// بارگذاری ساختمان‌های واقعی DXF
-// ===============================
-
-const cityGroup=new THREE.Group();
 scene.add(cityGroup);
 
-const loader=new GLTFLoader();
+const statusBox =
+  document.getElementById('status');
 
-const statusBox=document.getElementById('status');
-const loadingBox=document.getElementById('loading');
+const loadingBox =
+  document.getElementById('loading');
+
+const loadingProgress =
+  document.getElementById('loadingProgress');
+
+const loader = new GLTFLoader();
 
 loader.load(
- CITY_FILE,
 
- function(gltf){
+  CITY_FILE,
 
-  const city=gltf.scene;
+  function(gltf) {
 
-  // فایل GLB از مختصات نقشه با محور Z ساخته شده.
-  // آن را به محور Y در Three.js تبدیل می‌کنیم.
-  city.rotation.x=-Math.PI/2;
+    const city = gltf.scene;
 
-  // مقیاس افقی شهر را تنظیم می‌کنیم،
-  // اما ارتفاع ساختمان‌ها را حفظ می‌کنیم.
-  city.scale.set(0.075,0.075,1);
+    // تبدیل محور ارتفاع مدل به محور Y بازی
+    city.rotation.x = -Math.PI / 2;
 
-  city.traverse(obj=>{
-   if(obj.isMesh){
-    obj.castShadow=true;
-    obj.receiveShadow=true;
+    // مقیاس افقی نقشه
+    // ارتفاع ساختمان‌ها بدون کوچک شدن حفظ می‌شود.
+    city.scale.set(0.075, 0.075, 1);
 
-    if(obj.material){
-     obj.material.side=THREE.DoubleSide;
+    city.traverse(object => {
+
+      if (object.isMesh) {
+
+        object.castShadow = true;
+        object.receiveShadow = true;
+
+        if (object.material) {
+
+          object.material.side =
+            THREE.DoubleSide;
+
+        }
+
+      }
+
+    });
+
+    cityGroup.add(city);
+
+    // محاسبه ابعاد واقعی مدل پس از تبدیل محور و مقیاس
+    city.updateMatrixWorld(true);
+
+    const box = new THREE.Box3()
+      .setFromObject(city);
+
+    const size = box.getSize(
+      new THREE.Vector3()
+    );
+
+    const center = box.getCenter(
+      new THREE.Vector3()
+    );
+
+    // قرار دادن شهر در مرکز صحنه
+    city.position.x -= center.x;
+    city.position.y -= box.min.y;
+    city.position.z -= center.z;
+
+    city.updateMatrixWorld(true);
+
+    statusBox.innerHTML =
+      '✅ شهرک آزادی بارگذاری شد!';
+
+    loadingBox.style.display = 'none';
+
+    // محل شروع بازیکن
+    player.position.set(0, 0, 0);
+
+    console.log('Hadaf City loaded!');
+    console.log('Model dimensions:', size);
+
+  },
+
+  function(xhr) {
+
+    if (xhr.total > 0) {
+
+      const percentage = Math.round(
+        xhr.loaded / xhr.total * 100
+      );
+
+      loadingProgress.textContent =
+        percentage + '%';
+
+      statusBox.innerHTML =
+        '🏙️ بارگذاری شهر: ' +
+        percentage + '%';
+
     }
-   }
-  });
 
-  cityGroup.add(city);
+  },
 
-  // شهر را در مرکز صحنه قرار می‌دهیم.
-  const box=new THREE.Box3().setFromObject(city);
-  const center=box.getCenter(new THREE.Vector3());
+  function(error) {
 
-  city.position.x-=center.x;
-  city.position.y-=box.min.y;
-  city.position.z-=center.z;
+    console.error(
+      'GLB loading failed:',
+      error
+    );
 
-  statusBox.innerHTML=
-   '✅ ساختمان‌های شهرک آزادی بارگذاری شدند.';
+    statusBox.innerHTML =
+      '❌ خطا در بارگذاری فایل شهر';
 
-  loadingBox.style.display='none';
+    loadingBox.innerHTML = `
+      <div>
+        <h2>خطا در بارگذاری شهر</h2>
+        فایل GLB پیدا نشد یا بارگذاری آن ناموفق بود.
+        <br><br>
+        نام فایل را بررسی کن:
+        <br>
+        <b>hadaf-city-shahrak-azadi-building-massing.glb</b>
+      </div>
+    `;
 
- },
+  }
 
- undefined,
-
- function(error){
-
-  console.error('GLB loading error:',error);
-
-  statusBox.innerHTML=
-   '❌ فایل شهر پیدا نشد! نام فایل و محل آن را بررسی کن.';
-
-  loadingBox.innerHTML=
-   '<div><h2>خطا در بارگذاری شهر</h2>'+
-   'فایل GLB باید کنار city.html باشد.<br>'+
-   'نام فایل:<br>'+
-   '<b>hadaf-city-shahrak-azadi-building-massing.glb</b>'+
-   '</div>';
- }
 );
 
 
-// ===============================
-// ساخت آواتار سه‌بعدی
-// ===============================
+// =====================================
+// 6. آواتار بازیکن
+// =====================================
 
-const player=new THREE.Group();
+const player = new THREE.Group();
+
 scene.add(player);
 
-const avatar=new THREE.Group();
+const avatar = new THREE.Group();
+
 player.add(avatar);
 
-const skin=material(0xc98e68);
-const skinLight=material(0xe0aa83);
-const hair=material(0x241b19);
-const hoodie=material(0x5146da);
-const hoodieDark=material(0x332c9d);
-const pants=material(0x242b3b);
-const shoes=material(0x15191e);
-const white=material(0xf4f4f4);
-const eyes=material(0x171717);
-const mouthMat=material(0x713d38);
-const sole=material(0x777777);
+
+// رنگ‌های آواتار
+
+const skin = mat(0xc98e68);
+const skinLight = mat(0xe0aa83);
+
+const hair = mat(0x241b19);
+
+const hoodie = mat(0x5146da);
+const hoodieDark = mat(0x332c9d);
+
+const pants = mat(0x242b3b);
+
+const shoes = mat(0x15191e);
+
+const white = mat(0xf4f4f4);
+const eyes = mat(0x171717);
+
+const mouth = mat(0x713d38);
+const sole = mat(0x777777);
 
 
-// تنه و لباس
+// تنه
 
-makePart(
- avatar,
- new THREE.CapsuleGeometry(0.39,0.65,5,12),
- hoodie,
- 0,1.36,0
+part(
+  avatar,
+  new THREE.CapsuleGeometry(0.39, 0.65, 5, 12),
+  hoodie,
+  0, 1.36, 0
 );
 
-// هودی و کلاه پشت سر
 
-const hood=makePart(
- avatar,
- new THREE.SphereGeometry(0.36,16,12),
- hoodieDark,
- 0,1.93,0.17
+// کلاه پشت سر
+
+const hood = part(
+  avatar,
+  new THREE.SphereGeometry(0.36, 16, 12),
+  hoodieDark,
+  0, 1.93, 0.17
 );
 
-hood.scale.set(1,1.1,0.65);
+hood.scale.set(1, 1.1, 0.65);
 
 
 // سر
 
-makePart(
- avatar,
- new THREE.SphereGeometry(0.29,24,20),
- skin,
- 0,2.15,0
+part(
+  avatar,
+  new THREE.SphereGeometry(0.29, 24, 20),
+  skin,
+  0, 2.15, 0
 );
+
 
 // گردن
 
-makePart(
- avatar,
- new THREE.CylinderGeometry(0.12,0.13,0.2,12),
- skin,
- 0,1.91,0
+part(
+  avatar,
+  new THREE.CylinderGeometry(0.12, 0.13, 0.2, 12),
+  skin,
+  0, 1.91, 0
 );
 
 
 // مو
 
-const hairTop=makePart(
- avatar,
- new THREE.SphereGeometry(0.3,20,14,0,Math.PI*2,0,Math.PI/1.8),
- hair,
- 0,2.29,0
+const hairTop = part(
+  avatar,
+  new THREE.SphereGeometry(
+    0.3, 20, 14, 0, Math.PI * 2, 0, Math.PI / 1.8
+  ),
+  hair,
+  0, 2.29, 0
 );
 
-hairTop.scale.set(1.05,0.8,1.02);
+hairTop.scale.set(1.05, 0.8, 1.02);
+
 
 // موی جلوی سر
 
-makePart(
- avatar,
- new THREE.BoxGeometry(0.36,0.12,0.12),
- hair,
- 0,2.36,-0.21
+part(
+  avatar,
+  new THREE.BoxGeometry(0.36, 0.12, 0.12),
+  hair,
+  0, 2.36, -0.21
 );
 
 
 // گوش‌ها
 
-for(const side of [-1,1]){
- makePart(
-  avatar,
-  new THREE.SphereGeometry(0.075,12,10),
-  skinLight,
-  side*0.29,2.15,0
- );
+for (const side of [-1, 1]) {
+
+  part(
+    avatar,
+    new THREE.SphereGeometry(0.075, 12, 10),
+    skinLight,
+    side * 0.29,
+    2.15,
+    0
+  );
+
 }
 
 
 // چشم‌ها
 
-for(const side of [-1,1]){
+for (const side of [-1, 1]) {
 
- makePart(
-  avatar,
-  new THREE.SphereGeometry(0.035,12,10),
-  white,
-  side*0.105,2.18,-0.265
- );
+  part(
+    avatar,
+    new THREE.SphereGeometry(0.035, 12, 10),
+    white,
+    side * 0.105,
+    2.18,
+    -0.265
+  );
 
- makePart(
-  avatar,
-  new THREE.SphereGeometry(0.019,10,8),
-  eyes,
-  side*0.105,2.18,-0.294
- );
+  part(
+    avatar,
+    new THREE.SphereGeometry(0.019, 10, 8),
+    eyes,
+    side * 0.105,
+    2.18,
+    -0.294
+  );
+
 }
 
 
 // بینی
 
-makePart(
- avatar,
- new THREE.SphereGeometry(0.045,12,10),
- skinLight,
- 0,2.11,-0.285
+part(
+  avatar,
+  new THREE.SphereGeometry(0.045, 12, 10),
+  skinLight,
+  0, 2.11, -0.285
 );
 
 
 // دهان
 
-makePart(
- avatar,
- new THREE.BoxGeometry(0.09,0.018,0.025),
- mouthMat,
- 0,2.045,-0.278
+part(
+  avatar,
+  new THREE.BoxGeometry(0.09, 0.018, 0.025),
+  mouth,
+  0, 2.045, -0.278
 );
 
 
-// جیب جلوی هودی
+// جیب هودی
 
-makePart(
- avatar,
- new THREE.BoxGeometry(0.38,0.2,0.045),
- hoodieDark,
- 0,1.17,-0.36
+part(
+  avatar,
+  new THREE.BoxGeometry(0.38, 0.2, 0.045),
+  hoodieDark,
+  0, 1.17, -0.36
 );
 
 
-// زیپ هودی
+// زیپ
 
-makePart(
- avatar,
- new THREE.BoxGeometry(0.018,0.72,0.025),
- material(0xb8b8d8),
- 0,1.4,-0.39
+part(
+  avatar,
+  new THREE.BoxGeometry(0.018, 0.72, 0.025),
+  mat(0xb8b8d8),
+  0, 1.4, -0.39
 );
 
 
-// شلوار و پاها
+// =====================================
+// 7. پاها
+// =====================================
 
-const leftLeg=new THREE.Group();
-const rightLeg=new THREE.Group();
+const leftLeg = new THREE.Group();
+const rightLeg = new THREE.Group();
 
-leftLeg.position.set(-0.19,0.83,0);
-rightLeg.position.set(0.19,0.83,0);
+leftLeg.position.set(-0.19, 0.83, 0);
+rightLeg.position.set(0.19, 0.83, 0);
 
-avatar.add(leftLeg,rightLeg);
+avatar.add(leftLeg);
+avatar.add(rightLeg);
 
-for(const leg of [leftLeg,rightLeg]){
+for (const leg of [leftLeg, rightLeg]) {
 
- makePart(
-  leg,
-  new THREE.CapsuleGeometry(0.145,0.58,4,10),
-  pants,
-  0,-0.27,0
- );
+  part(
+    leg,
+    new THREE.CapsuleGeometry(0.145, 0.58, 4, 10),
+    pants,
+    0, -0.27, 0
+  );
 
- makePart(
-  leg,
-  new THREE.BoxGeometry(0.27,0.13,0.43),
-  shoes,
-  0,-0.68,-0.1
- );
+  part(
+    leg,
+    new THREE.BoxGeometry(0.27, 0.13, 0.43),
+    shoes,
+    0, -0.68, -0.1
+  );
 
- makePart(
-  leg,
-  new THREE.BoxGeometry(0.28,0.045,0.44),
-  sole,
-  0,-0.75,-0.1
- );
+  part(
+    leg,
+    new THREE.BoxGeometry(0.28, 0.045, 0.44),
+    sole,
+    0, -0.75, -0.1
+  );
+
 }
 
 
-// بازوها
+// =====================================
+// 8. دست‌ها
+// =====================================
 
-const leftArm=new THREE.Group();
-const rightArm=new THREE.Group();
+const leftArm = new THREE.Group();
+const rightArm = new THREE.Group();
 
-leftArm.position.set(-0.43,1.65,0);
-rightArm.position.set(0.43,1.65,0);
+leftArm.position.set(-0.43, 1.65, 0);
+rightArm.position.set(0.43, 1.65, 0);
 
-avatar.add(leftArm,rightArm);
+avatar.add(leftArm);
+avatar.add(rightArm);
 
-for(const arm of [leftArm,rightArm]){
+for (const arm of [leftArm, rightArm]) {
 
- makePart(
-  arm,
-  new THREE.CapsuleGeometry(0.12,0.48,5,10),
-  hoodie,
-  0,-0.28,0
- );
+  part(
+    arm,
+    new THREE.CapsuleGeometry(0.12, 0.48, 5, 10),
+    hoodie,
+    0, -0.28, 0
+  );
 
- makePart(
-  arm,
-  new THREE.SphereGeometry(0.115,12,10),
-  skin,
-  0,-0.57,0
- );
+  part(
+    arm,
+    new THREE.SphereGeometry(0.115, 12, 10),
+    skin,
+    0, -0.57, 0
+  );
+
 }
 
 
-// کوله‌پشتی
+// =====================================
+// 9. کوله‌پشتی
+// =====================================
 
-makePart(
- avatar,
- new THREE.BoxGeometry(0.43,0.55,0.19),
- material(0x202735),
- 0,1.38,0.4
+part(
+  avatar,
+  new THREE.BoxGeometry(0.43, 0.55, 0.19),
+  mat(0x202735),
+  0, 1.38, 0.4
 );
 
 
-// ارتفاع شخصیت حدود ۲.۵ واحد است.
+// =====================================
+// 10. کنترل‌های لمسی
+// =====================================
 
-player.position.set(0,0,20);
+const joystick =
+  document.getElementById('joystick');
+
+const stick =
+  document.getElementById('stick');
+
+const runButton =
+  document.getElementById('run');
+
+let joyX = 0;
+let joyY = 0;
+
+let run = false;
+
+let joyPointer = null;
+let cameraPointer = null;
+
+let cameraYaw = 0;
+let cameraPitch = 0.22;
+
+let lastX = 0;
+let lastY = 0;
 
 
-// ===============================
-// کنترل لمسی
-// ===============================
+function updateJoystick(e) {
 
-const joystick=document.getElementById('joystick');
-const stick=document.getElementById('stick');
-const runButton=document.getElementById('run');
+  const rect =
+    joystick.getBoundingClientRect();
 
-let joyX=0;
-let joyY=0;
-let run=false;
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
 
-let joyPointer=null;
-let cameraPointer=null;
+  let dx = e.clientX - cx;
+  let dy = e.clientY - cy;
 
-let cameraYaw=0;
-let cameraPitch=0.22;
+  const max = 42;
 
-let lastX=0;
-let lastY=0;
+  const length = Math.hypot(dx, dy);
 
-function updateJoystick(e){
+  if (length > max) {
 
- const rect=joystick.getBoundingClientRect();
+    dx = dx / length * max;
+    dy = dy / length * max;
 
- const cx=rect.left+rect.width/2;
- const cy=rect.top+rect.height/2;
+  }
 
- let dx=e.clientX-cx;
- let dy=e.clientY-cy;
+  joyX = dx / max;
+  joyY = dy / max;
 
- const max=42;
- const length=Math.hypot(dx,dy);
+  stick.style.left = (36 + dx) + 'px';
+  stick.style.top = (36 + dy) + 'px';
 
- if(length>max){
-  dx=dx/length*max;
-  dy=dy/length*max;
- }
-
- joyX=dx/max;
- joyY=dy/max;
-
- stick.style.left=(36+dx)+'px';
- stick.style.top=(36+dy)+'px';
 }
 
-joystick.addEventListener('pointerdown',e=>{
 
- e.preventDefault();
+joystick.addEventListener('pointerdown', e => {
 
- joyPointer=e.pointerId;
- joystick.setPointerCapture(e.pointerId);
+  e.preventDefault();
 
- updateJoystick(e);
-});
+  joyPointer = e.pointerId;
 
-joystick.addEventListener('pointermove',e=>{
+  joystick.setPointerCapture(e.pointerId);
 
- if(e.pointerId===joyPointer){
   updateJoystick(e);
- }
+
 });
 
-function stopJoystick(e){
 
- if(e.pointerId!==joyPointer)return;
+joystick.addEventListener('pointermove', e => {
 
- joyPointer=null;
- joyX=0;
- joyY=0;
+  if (e.pointerId === joyPointer) {
 
- stick.style.left='36px';
- stick.style.top='36px';
+    updateJoystick(e);
+
+  }
+
+});
+
+
+function stopJoystick(e) {
+
+  if (e.pointerId !== joyPointer) return;
+
+  joyPointer = null;
+
+  joyX = 0;
+  joyY = 0;
+
+  stick.style.left = '36px';
+  stick.style.top = '36px';
+
 }
 
-joystick.addEventListener('pointerup',stopJoystick);
-joystick.addEventListener('pointercancel',stopJoystick);
+
+joystick.addEventListener('pointerup', stopJoystick);
+joystick.addEventListener('pointercancel', stopJoystick);
 
 
 // دکمه دویدن
 
-runButton.addEventListener('pointerdown',e=>{
- e.preventDefault();
- run=true;
+runButton.addEventListener('pointerdown', e => {
+
+  e.preventDefault();
+
+  run = true;
+
 });
 
-function stopRun(){
- run=false;
+function stopRun() {
+  run = false;
 }
 
-runButton.addEventListener('pointerup',stopRun);
-runButton.addEventListener('pointercancel',stopRun);
-runButton.addEventListener('pointerleave',stopRun);
+runButton.addEventListener('pointerup', stopRun);
+runButton.addEventListener('pointercancel', stopRun);
+runButton.addEventListener('pointerleave', stopRun);
 
 
-// ===============================
-// کنترل دوربین
-// ===============================
+// =====================================
+// 11. دوربین
+// =====================================
 
-renderer.domElement.addEventListener('pointerdown',e=>{
+renderer.domElement.addEventListener(
+  'pointerdown',
+  e => {
 
- if(e.clientX<innerWidth*0.35)return;
+    if (e.clientX < innerWidth * 0.35) return;
 
- cameraPointer=e.pointerId;
+    cameraPointer = e.pointerId;
 
- lastX=e.clientX;
- lastY=e.clientY;
+    lastX = e.clientX;
+    lastY = e.clientY;
 
- renderer.domElement.setPointerCapture(e.pointerId);
-});
+    renderer.domElement.setPointerCapture(
+      e.pointerId
+    );
 
-renderer.domElement.addEventListener('pointermove',e=>{
+  }
+);
 
- if(e.pointerId!==cameraPointer)return;
 
- const dx=e.clientX-lastX;
- const dy=e.clientY-lastY;
+renderer.domElement.addEventListener(
+  'pointermove',
+  e => {
 
- cameraYaw-=dx*0.006;
+    if (e.pointerId !== cameraPointer) return;
 
- cameraPitch=Math.max(
-  -0.05,
-  Math.min(0.85,cameraPitch+dy*0.004)
- );
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
 
- lastX=e.clientX;
- lastY=e.clientY;
-});
+    cameraYaw -= dx * 0.006;
 
-function stopCamera(e){
+    cameraPitch = Math.max(
+      -0.05,
+      Math.min(0.85, cameraPitch + dy * 0.004)
+    );
 
- if(e.pointerId===cameraPointer){
-  cameraPointer=null;
- }
+    lastX = e.clientX;
+    lastY = e.clientY;
+
+  }
+);
+
+
+function stopCamera(e) {
+
+  if (e.pointerId === cameraPointer) {
+    cameraPointer = null;
+  }
+
 }
 
-renderer.domElement.addEventListener('pointerup',stopCamera);
-renderer.domElement.addEventListener('pointercancel',stopCamera);
+renderer.domElement.addEventListener('pointerup', stopCamera);
+renderer.domElement.addEventListener('pointercancel', stopCamera);
 
 
-// ===============================
-// کیبورد کامپیوتر
-// ===============================
+// =====================================
+// 12. کیبورد
+// =====================================
 
-const keyboard={};
+const keyboard = {};
 
-addEventListener('keydown',e=>{
- keyboard[e.key.toLowerCase()]=true;
+addEventListener('keydown', e => {
+  keyboard[e.key.toLowerCase()] = true;
 });
 
-addEventListener('keyup',e=>{
- keyboard[e.key.toLowerCase()]=false;
+addEventListener('keyup', e => {
+  keyboard[e.key.toLowerCase()] = false;
 });
 
 
-// ===============================
-// حرکت و انیمیشن
-// ===============================
+// =====================================
+// 13. انیمیشن و حرکت بازیکن
+// =====================================
 
-const clock=new THREE.Clock();
+const clock = new THREE.Clock();
 
-const desiredCamera=new THREE.Vector3();
-const target=new THREE.Vector3();
-const move=new THREE.Vector3();
+const desiredCamera = new THREE.Vector3();
+const target = new THREE.Vector3();
+const move = new THREE.Vector3();
 
-let walkTime=0;
+let walkTime = 0;
 
-function animate(){
 
- requestAnimationFrame(animate);
+function animate() {
 
- const dt=Math.min(clock.getDelta(),0.04);
+  requestAnimationFrame(animate);
 
- let forward=-joyY;
- let side=joyX;
+  const dt = Math.min(clock.getDelta(), 0.04);
 
- if(keyboard.w||keyboard.arrowup)forward=1;
- if(keyboard.s||keyboard.arrowdown)forward=-1;
- if(keyboard.a||keyboard.arrowleft)side=-1;
- if(keyboard.d||keyboard.arrowright)side=1;
+  let forward = -joyY;
+  let side = joyX;
 
- const isRunning=run||keyboard.shift;
+  if (keyboard.w || keyboard.arrowup) forward = 1;
+  if (keyboard.s || keyboard.arrowdown) forward = -1;
 
- const speed=isRunning?12:5;
+  if (keyboard.a || keyboard.arrowleft) side = -1;
+  if (keyboard.d || keyboard.arrowright) side = 1;
 
- const forwardX=-Math.sin(cameraYaw);
- const forwardZ=-Math.cos(cameraYaw);
+  const isRunning = run || keyboard.shift;
 
- const rightX=Math.cos(cameraYaw);
- const rightZ=-Math.sin(cameraYaw);
+  const speed = isRunning ? 12 : 5;
 
- move.set(
-  forward*forwardX+side*rightX,
-  0,
-  forward*forwardZ+side*rightZ
- );
+  const forwardX = -Math.sin(cameraYaw);
+  const forwardZ = -Math.cos(cameraYaw);
 
- if(move.length()>1)move.normalize();
+  const rightX = Math.cos(cameraYaw);
+  const rightZ = -Math.sin(cameraYaw);
 
- const moving=move.length()>0.05;
-
- if(moving){
-
-  player.position.addScaledVector(move,speed*dt);
-
-  // شخصیت به جهت حرکت نگاه می‌کند.
-  player.rotation.y=Math.atan2(-move.x,-move.z);
-
-  // انیمیشن راه رفتن و دویدن
-  walkTime+=dt*(isRunning?13:8);
-
-  const swing=Math.sin(walkTime);
-
-  leftLeg.rotation.x=swing*0.55;
-  rightLeg.rotation.x=-swing*0.55;
-
-  leftArm.rotation.x=-swing*0.48;
-  rightArm.rotation.x=swing*0.48;
-
-  avatar.position.y=Math.abs(Math.sin(walkTime*2))*
-   (isRunning?0.09:0.045);
-
- }else{
-
-  // حالت ایستادن
-  leftLeg.rotation.x=THREE.MathUtils.damp(
-   leftLeg.rotation.x,0,10,dt
+  move.set(
+    forward * forwardX + side * rightX,
+    0,
+    forward * forwardZ + side * rightZ
   );
 
-  rightLeg.rotation.x=THREE.MathUtils.damp(
-   rightLeg.rotation.x,0,10,dt
+  if (move.length() > 1) {
+    move.normalize();
+  }
+
+  const moving = move.length() > 0.05;
+
+  if (moving) {
+
+    player.position.addScaledVector(
+      move,
+      speed * dt
+    );
+
+    player.rotation.y =
+      Math.atan2(-move.x, -move.z);
+
+    walkTime += dt * (isRunning ? 13 : 8);
+
+    const swing = Math.sin(walkTime);
+
+    leftLeg.rotation.x = swing * 0.55;
+    rightLeg.rotation.x = -swing * 0.55;
+
+    leftArm.rotation.x = -swing * 0.48;
+    rightArm.rotation.x = swing * 0.48;
+
+    avatar.position.y =
+      Math.abs(Math.sin(walkTime * 2)) *
+      (isRunning ? 0.09 : 0.045);
+
+  } else {
+
+    leftLeg.rotation.x = THREE.MathUtils.damp(
+      leftLeg.rotation.x, 0, 10, dt
+    );
+
+    rightLeg.rotation.x = THREE.MathUtils.damp(
+      rightLeg.rotation.x, 0, 10, dt
+    );
+
+    leftArm.rotation.x = THREE.MathUtils.damp(
+      leftArm.rotation.x, 0, 10, dt
+    );
+
+    rightArm.rotation.x = THREE.MathUtils.damp(
+      rightArm.rotation.x, 0, 10, dt
+    );
+
+    avatar.position.y = THREE.MathUtils.damp(
+      avatar.position.y, 0, 5, dt
+    );
+
+    avatar.scale.y =
+      1 + Math.sin(clock.elapsedTime * 2) * 0.008;
+
+  }
+
+
+  // محدوده حرکت موقت
+
+  player.position.x = THREE.MathUtils.clamp(
+    player.position.x, -170, 170
   );
 
-  leftArm.rotation.x=THREE.MathUtils.damp(
-   leftArm.rotation.x,0,10,dt
+  player.position.z = THREE.MathUtils.clamp(
+    player.position.z, -170, 170
   );
 
-  rightArm.rotation.x=THREE.MathUtils.damp(
-   rightArm.rotation.x,0,10,dt
+
+  // ===================================
+  // دوربین سوم شخص
+  // ===================================
+
+  const distance = 8;
+
+  const horizontal =
+    distance * Math.cos(cameraPitch);
+
+  desiredCamera.set(
+    player.position.x +
+      Math.sin(cameraYaw) * horizontal,
+
+    player.position.y + 3 +
+      distance * Math.sin(cameraPitch),
+
+    player.position.z +
+      Math.cos(cameraYaw) * horizontal
   );
 
-  avatar.position.y=THREE.MathUtils.damp(
-   avatar.position.y,0,5,dt
+  camera.position.lerp(
+    desiredCamera,
+    0.14
   );
 
-  // نفس کشیدن آرام
-  avatar.scale.y=1+Math.sin(clock.elapsedTime*2)*0.008;
- }
+  target.set(
+    player.position.x,
+    player.position.y + 1.5,
+    player.position.z
+  );
 
- // محدودیت حرکت موقت برای محدوده بازی
- player.position.x=THREE.MathUtils.clamp(
-  player.position.x,-170,170
- );
+  camera.lookAt(target);
 
- player.position.z=THREE.MathUtils.clamp(
-  player.position.z,-170,170
- );
+  renderer.render(scene, camera);
 
-
- // ===============================
- // دوربین سوم شخص
- // ===============================
-
- const distance=8;
-
- const horizontal=distance*Math.cos(cameraPitch);
-
- desiredCamera.set(
-  player.position.x+Math.sin(cameraYaw)*horizontal,
-  player.position.y+3+distance*Math.sin(cameraPitch),
-  player.position.z+Math.cos(cameraYaw)*horizontal
- );
-
- camera.position.lerp(desiredCamera,0.14);
-
- target.set(
-  player.position.x,
-  player.position.y+1.5,
-  player.position.z
- );
-
- camera.lookAt(target);
-
- renderer.render(scene,camera);
 }
 
-camera.position.set(0,5,30);
+
+// =====================================
+// 14. شروع بازی
+// =====================================
+
+camera.position.set(0, 5, 12);
+
 animate();
 
 
-// ===============================
-// تغییر اندازه صفحه
-// ===============================
+// =====================================
+// 15. تغییر اندازه صفحه
+// =====================================
 
-addEventListener('resize',()=>{
+addEventListener('resize', () => {
 
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
+  camera.aspect = innerWidth / innerHeight;
 
- renderer.setSize(innerWidth,innerHeight);
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(innerWidth, innerHeight);
+
 });
 
 </script>
+
 </body>
 </html>
