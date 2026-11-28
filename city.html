@@ -1,12 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Hadaf City: Tehran</title>
+<meta name="theme-color" content="#101820">
+<title>هدف سیتی | تهران</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
 
 html, body {
   margin: 0;
@@ -14,11 +18,14 @@ html, body {
   height: 100%;
   overflow: hidden;
   background: #101820;
-  font-family: Arial, sans-serif;
+  font-family: Tahoma, Arial, sans-serif;
   touch-action: none;
 }
 
-#game { position: fixed; inset: 0; }
+#game {
+  position: fixed;
+  inset: 0;
+}
 
 #loading {
   position: fixed;
@@ -28,17 +35,25 @@ html, body {
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  background: #101820;
+  background: linear-gradient(145deg, #101820, #1b3040);
   color: white;
   text-align: center;
   padding: 25px;
 }
 
-#loading h1 { font-size: 28px; }
-#loading p { color: #b9c8d8; font-size: 14px; line-height: 1.7; }
+#loading h1 {
+  font-size: 29px;
+  margin-bottom: 8px;
+}
+
+#loading p {
+  color: #c5d5e5;
+  font-size: 14px;
+  line-height: 2;
+}
 
 #loadingError {
-  color: #ff8585;
+  color: #ff8585 !important;
   max-width: 500px;
   direction: ltr;
   word-break: break-word;
@@ -52,20 +67,27 @@ html, body {
   right: 12px;
   display: flex;
   justify-content: space-between;
+  gap: 8px;
   pointer-events: none;
 }
 
 #title, #status {
   color: white;
   background: #101820dd;
-  border: 1px solid #ffffff25;
+  border: 1px solid #ffffff30;
   border-radius: 12px;
-  padding: 10px 12px;
+  padding: 10px 13px;
   font-size: 12px;
+  backdrop-filter: blur(8px);
 }
 
-#title { font-weight: bold; }
-#status { color: #b9f6ca; }
+#title {
+  font-weight: bold;
+}
+
+#status {
+  color: #b9f6ca;
+}
 
 #controls {
   position: fixed;
@@ -81,10 +103,11 @@ html, body {
   width: 125px;
   height: 125px;
   border-radius: 50%;
-  background: #ffffff22;
+  background: #ffffff20;
   border: 2px solid #ffffff77;
   pointer-events: auto;
   touch-action: none;
+  backdrop-filter: blur(5px);
 }
 
 #stick {
@@ -92,10 +115,11 @@ html, body {
   width: 53px;
   height: 53px;
   border-radius: 50%;
-  background: #ffffffcc;
+  background: #ffffffdd;
   border: 3px solid white;
   left: 34px;
   top: 34px;
+  box-shadow: 0 3px 12px #0005;
 }
 
 #runButton {
@@ -109,12 +133,17 @@ html, body {
   background: #6758ffdd;
   color: white;
   font-weight: bold;
+  font-family: Tahoma, Arial, sans-serif;
   font-size: 15px;
   pointer-events: auto;
   touch-action: none;
+  box-shadow: 0 4px 18px #0005;
 }
 
-#runButton.active { background: #22c55edd; }
+#runButton.active {
+  background: #22a85edd;
+  transform: scale(0.95);
+}
 
 #help {
   position: fixed;
@@ -124,11 +153,25 @@ html, body {
   transform: translateX(-50%);
   color: white;
   background: #101820c9;
+  border: 1px solid #ffffff25;
   border-radius: 10px;
-  padding: 7px 12px;
+  padding: 8px 13px;
   font-size: 11px;
   pointer-events: none;
   white-space: nowrap;
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 500px) {
+  #title, #status {
+    font-size: 10px;
+    padding: 9px;
+  }
+
+  #help {
+    font-size: 10px;
+    bottom: 165px;
+  }
 }
 </style>
 
@@ -147,31 +190,45 @@ html, body {
 <div id="game"></div>
 
 <div id="loading">
-  <h1>Hadaf City: Tehran</h1>
-  <p id="loadingMessage">Loading Shahrak-e Azadi...</p>
+  <h1>هدف سیتی: تهران</h1>
+  <p id="loadingMessage">در حال بارگذاری شهرک آزادی...</p>
   <p id="loadingError"></p>
 </div>
 
 <div id="topbar">
-  <div id="title">HADAF CITY: TEHRAN</div>
-  <div id="status">Loading map...</div>
+  <div id="title">هدف سیتی | تهران</div>
+  <div id="status">در حال بارگذاری نقشه...</div>
 </div>
 
 <div id="controls">
-  <div id="joystick"><div id="stick"></div></div>
-  <button id="runButton">RUN</button>
+  <div id="joystick">
+    <div id="stick"></div>
+  </div>
+
+  <button id="runButton">دویدن</button>
 </div>
 
-<div id="help">Move with the joystick · Drag the right side to look around</div>
+<div id="help">
+  حرکت با جوی‌استیک · چرخاندن دوربین با کشیدن صفحه
+</div>
 
 <script type="module">
+
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
-const BUILDING_FILE = "./hadaf-city-shahrak-azadi-building-massing.glb";
-const MAP_FILE = "./hadaf-city-shahrak-azadi-linework.geojson";
+/* =================================
+   تنظیمات اصلی
+================================= */
+
+const BUILDING_FILE =
+  "./hadaf-city-shahrak-azadi-building-massing.glb";
+
+const MAP_FILE =
+  "./hadaf-city-shahrak-azadi-linework.geojson";
 
 const MAP_SCALE = 0.35;
+
 const PLAYER_SPEED = 95;
 const RUN_SPEED = 175;
 
@@ -181,67 +238,143 @@ const loadingMessage = document.getElementById("loadingMessage");
 const loadingError = document.getElementById("loadingError");
 const statusElement = document.getElementById("status");
 
+/* =================================
+   صحنه سه‌بعدی
+================================= */
+
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x9bc5df);
-scene.fog = new THREE.Fog(0x9bc5df, 900, 3500);
+
+scene.background = new THREE.Color(0x9dbed4);
+scene.fog = new THREE.Fog(0x9dbed4, 1100, 4200);
 
 const camera = new THREE.PerspectiveCamera(
-  65, window.innerWidth / window.innerHeight, 0.1, 10000
+  65,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  12000
 );
 
 const renderer = new THREE.WebGLRenderer({
   antialias: true,
-  powerPreference: "high-performance"
+  powerPreference: "high-performance",
+  logarithmicDepthBuffer: false
 });
 
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7));
-renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(
+  Math.min(window.devicePixelRatio || 1, 2)
+);
+
+renderer.setSize(
+  window.innerWidth,
+  window.innerHeight
+);
+
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
 container.appendChild(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x657080, 2.1));
+/* =================================
+   نورپردازی
+================================= */
 
-const sunlight = new THREE.DirectionalLight(0xffffff, 2.2);
-sunlight.position.set(500, 900, 400);
+const hemisphereLight = new THREE.HemisphereLight(
+  0xdceeff,
+  0x62604d,
+  2.0
+);
+
+scene.add(hemisphereLight);
+
+const sunlight = new THREE.DirectionalLight(
+  0xffedcf,
+  3.0
+);
+
+sunlight.position.set(500, 1000, 450);
 sunlight.castShadow = true;
+
+sunlight.shadow.mapSize.width = 2048;
+sunlight.shadow.mapSize.height = 2048;
+
+sunlight.shadow.camera.left = -1000;
+sunlight.shadow.camera.right = 1000;
+sunlight.shadow.camera.top = 1000;
+sunlight.shadow.camera.bottom = -1000;
+
+sunlight.shadow.bias = -0.0002;
+
 scene.add(sunlight);
+
+/* =================================
+   دنیای بازی
+================================= */
 
 const world = new THREE.Group();
 scene.add(world);
 
+/* زمین */
+
+const groundMaterial = new THREE.MeshStandardMaterial({
+  color: 0x879477,
+  roughness: 1
+});
+
 const ground = new THREE.Mesh(
   new THREE.PlaneGeometry(10000, 10000),
-  new THREE.MeshStandardMaterial({ color: 0x879b75, roughness: 1 })
+  groundMaterial
 );
 
 ground.rotation.x = -Math.PI / 2;
 ground.position.y = -1;
 ground.receiveShadow = true;
+
 world.add(ground);
 
 let mapCenterX = 0;
 let mapCenterY = 0;
+
 let worldWidth = 1000;
 let worldDepth = 800;
 
+/* =================================
+   ابزارهای نقشه
+================================= */
+
 function collectCoordinates(value, result) {
-  if (Array.isArray(value) &&
-      typeof value[0] === "number" &&
-      typeof value[1] === "number") {
+
+  if (
+    Array.isArray(value) &&
+    typeof value[0] === "number" &&
+    typeof value[1] === "number"
+  ) {
     result.push(value);
     return;
   }
 
   if (Array.isArray(value)) {
-    for (const item of value) collectCoordinates(item, result);
+    for (const item of value) {
+      collectCoordinates(item, result);
+    }
   }
 }
 
 function getLayerName(feature) {
+
   const p = feature.properties || {};
+
   const names = [
-    p.layer, p.Layer, p.name, p.Name, p.layer_name, p.LayerName
+    p.layer,
+    p.Layer,
+    p.name,
+    p.Name,
+    p.layer_name,
+    p.LayerName
   ];
 
   for (const name of names) {
@@ -249,10 +382,12 @@ function getLayerName(feature) {
       return String(name).toUpperCase();
     }
   }
+
   return "";
 }
 
 function mapPoint(coordinate) {
+
   return new THREE.Vector3(
     (coordinate[0] - mapCenterX) * MAP_SCALE,
     0,
@@ -260,25 +395,39 @@ function mapPoint(coordinate) {
   );
 }
 
-function createLine(points, color, opacity = 1) {
-  if (points.length < 2) return;
+/* =================================
+   رسم خطوط نقشه
+================================= */
 
-  const geometry = new THREE.BufferGeometry().setFromPoints(points);
+function createLine(points, color, opacity = 1) {
+
+  if (!points || points.length < 2) return;
+
+  const geometry = new THREE.BufferGeometry()
+    .setFromPoints(points);
+
   const material = new THREE.LineBasicMaterial({
     color,
     transparent: opacity < 1,
     opacity
   });
 
-  const line = new THREE.Line(geometry, material);
+  const line = new THREE.Line(
+    geometry,
+    material
+  );
+
   line.position.y = 0.15;
+
   world.add(line);
 }
 
 function createPolygonOutline(ring, color, opacity = 1) {
+
   if (!ring || ring.length < 2) return;
 
   const points = ring.map(mapPoint);
+
   const first = points[0];
   const last = points[points.length - 1];
 
@@ -289,43 +438,85 @@ function createPolygonOutline(ring, color, opacity = 1) {
   createLine(points, color, opacity);
 }
 
+/* =================================
+   درختان
+================================= */
+
+const trunkMaterial = new THREE.MeshStandardMaterial({
+  color: 0x765033,
+  roughness: 1
+});
+
+const leafMaterial = new THREE.MeshStandardMaterial({
+  color: 0x287b42,
+  roughness: 0.9
+});
+
 function polygonCenter(ring) {
-  let x = 0, y = 0, count = 0;
+
+  let x = 0;
+  let y = 0;
+  let count = 0;
 
   for (const point of ring) {
-    if (Array.isArray(point) &&
-        typeof point[0] === "number" &&
-        typeof point[1] === "number") {
+
+    if (
+      Array.isArray(point) &&
+      typeof point[0] === "number" &&
+      typeof point[1] === "number"
+    ) {
       x += point[0];
       y += point[1];
       count++;
     }
   }
 
-  return count ? [x / count, y / count] : null;
+  return count
+    ? [x / count, y / count]
+    : null;
 }
 
 function createTreeMarker(coordinate) {
+
   const position = mapPoint(coordinate);
 
+  const tree = new THREE.Group();
+
   const trunk = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.7, 1, 5, 6),
-    new THREE.MeshStandardMaterial({ color: 0x765033 })
+    new THREE.CylinderGeometry(0.7, 1, 5, 8),
+    trunkMaterial
   );
 
-  trunk.position.set(position.x, 2.5, position.z);
-  world.add(trunk);
+  trunk.position.y = 2.5;
+  trunk.castShadow = true;
+
+  tree.add(trunk);
 
   const leaves = new THREE.Mesh(
-    new THREE.SphereGeometry(3.5, 7, 6),
-    new THREE.MeshStandardMaterial({ color: 0x287b42 })
+    new THREE.SphereGeometry(4, 10, 8),
+    leafMaterial
   );
 
-  leaves.position.set(position.x, 7, position.z);
-  world.add(leaves);
+  leaves.position.y = 7;
+  leaves.castShadow = true;
+
+  tree.add(leaves);
+
+  tree.position.set(
+    position.x,
+    0,
+    position.z
+  );
+
+  world.add(tree);
 }
 
+/* =================================
+   پردازش عوارض GeoJSON
+================================= */
+
 function drawFeature(feature) {
+
   if (!feature.geometry) return;
 
   const geometry = feature.geometry;
@@ -335,42 +526,76 @@ function drawFeature(feature) {
 
   const isRoad = layer.includes("ROAD");
   const isTree = layer.includes("TREE");
-  const isNature = layer.includes("NATURE") || layer.includes("GREEN");
+
+  const isNature =
+    layer.includes("NATURE") ||
+    layer.includes("GREEN");
+
   const isWater = layer.includes("WATER");
 
-  let color = 0x555d65;
+  let color = 0x69737c;
+
   if (isRoad) color = 0x343b43;
   if (isNature) color = 0x3f8751;
   if (isWater) color = 0x3d9fca;
   if (isTree) color = 0x286b3b;
 
   if (type === "LineString") {
-    createLine(coordinates.map(mapPoint), color);
+
+    createLine(
+      coordinates.map(mapPoint),
+      color
+    );
   }
 
   if (type === "MultiLineString") {
+
     for (const line of coordinates) {
-      createLine(line.map(mapPoint), color);
+
+      createLine(
+        line.map(mapPoint),
+        color
+      );
     }
   }
 
   if (type === "Polygon") {
+
     if (isTree) {
+
       const center = polygonCenter(coordinates[0]);
-      if (center) createTreeMarker(center);
+
+      if (center) {
+        createTreeMarker(center);
+      }
+
     } else {
+
       for (const ring of coordinates) {
-        createPolygonOutline(ring, color, isNature ? 0.65 : 0.95);
+
+        createPolygonOutline(
+          ring,
+          color,
+          isNature ? 0.65 : 0.95
+        );
       }
     }
   }
 
   if (type === "MultiPolygon") {
+
     for (const polygon of coordinates) {
+
       if (isTree) {
+
         const center = polygonCenter(polygon[0]);
-        if (center) createTreeMarker(center);
+
+        if (center) {
+          createTreeMarker(center);
+        }
+
       } else {
+
         for (const ring of polygon) {
           createPolygonOutline(ring, color);
         }
@@ -383,42 +608,65 @@ function drawFeature(feature) {
   }
 }
 
+/* =================================
+   بارگذاری نقشه واقعی
+================================= */
+
 async function loadMap() {
-  loadingMessage.textContent = "Loading Shahrak-e Azadi map...";
+
+  loadingMessage.textContent =
+    "در حال بارگذاری نقشه واقعی شهرک آزادی...";
 
   const response = await fetch(MAP_FILE);
 
   if (!response.ok) {
+
     throw new Error(
-      "Could not load GeoJSON: HTTP " + response.status +
-      ". Check that the GeoJSON file is beside city.html."
+      "فایل نقشه پیدا نشد. کد خطا: HTTP " +
+      response.status
     );
   }
 
   const data = await response.json();
 
   if (!data || !Array.isArray(data.features)) {
-    throw new Error("The GeoJSON file is not a valid FeatureCollection.");
+
+    throw new Error(
+      "ساختار فایل GeoJSON معتبر نیست."
+    );
   }
 
   const allCoordinates = [];
 
   for (const feature of data.features) {
+
     if (feature.geometry) {
-      collectCoordinates(feature.geometry.coordinates, allCoordinates);
+
+      collectCoordinates(
+        feature.geometry.coordinates,
+        allCoordinates
+      );
     }
   }
 
   if (!allCoordinates.length) {
-    throw new Error("No map coordinates were found in the GeoJSON file.");
+
+    throw new Error(
+      "مختصات نقشه پیدا نشد."
+    );
   }
 
-  let minX = Infinity, maxX = -Infinity;
-  let minY = Infinity, maxY = -Infinity;
+  let minX = Infinity;
+  let maxX = -Infinity;
+
+  let minY = Infinity;
+  let maxY = -Infinity;
 
   for (const point of allCoordinates) {
+
     minX = Math.min(minX, point[0]);
     maxX = Math.max(maxX, point[0]);
+
     minY = Math.min(minY, point[1]);
     maxY = Math.max(maxY, point[1]);
   }
@@ -436,26 +684,53 @@ async function loadMap() {
   return data.features.length;
 }
 
+/* =================================
+   بارگذاری مدل سه‌بعدی ساختمان‌ها
+================================= */
+
 async function loadBuildings() {
-  loadingMessage.textContent = "Loading 3D buildings...";
+
+  loadingMessage.textContent =
+    "در حال بارگذاری ساختمان‌های سه‌بعدی...";
 
   const loader = new GLTFLoader();
 
   const gltf = await new Promise((resolve, reject) => {
-    loader.load(BUILDING_FILE, resolve, undefined, reject);
+
+    loader.load(
+      BUILDING_FILE,
+      resolve,
+      undefined,
+      reject
+    );
   });
 
   const model = gltf.scene;
+
   model.rotation.x = -Math.PI / 2;
+
   model.updateMatrixWorld(true);
 
-  const initialBox = new THREE.Box3().setFromObject(model);
+  const initialBox = new THREE.Box3()
+    .setFromObject(model);
+
   const initialSize = new THREE.Vector3();
+
   initialBox.getSize(initialSize);
 
-  if (initialSize.x <= 0 || initialSize.z <= 0) {
-    throw new Error("The building model has invalid dimensions.");
+  if (
+    initialSize.x <= 0 ||
+    initialSize.z <= 0
+  ) {
+    throw new Error(
+      "ابعاد مدل سه‌بعدی ساختمان‌ها معتبر نیست."
+    );
   }
+
+  /*
+    تنظیم اندازه مدل برای هماهنگی
+    با مختصات GeoJSON
+  */
 
   model.scale.set(
     worldWidth / initialSize.x,
@@ -465,8 +740,11 @@ async function loadBuildings() {
 
   model.updateMatrixWorld(true);
 
-  const finalBox = new THREE.Box3().setFromObject(model);
+  const finalBox = new THREE.Box3()
+    .setFromObject(model);
+
   const center = new THREE.Vector3();
+
   finalBox.getCenter(center);
 
   model.position.x -= center.x;
@@ -474,78 +752,119 @@ async function loadBuildings() {
   model.position.y -= finalBox.min.y;
 
   model.traverse((object) => {
+
     if (object.isMesh) {
+
       object.castShadow = true;
       object.receiveShadow = true;
-      if (object.material) object.material.side = THREE.DoubleSide;
+
+      if (object.material) {
+
+        object.material.side =
+          THREE.DoubleSide;
+      }
     }
   });
 
   world.add(model);
 }
 
-/* PLAYER */
+/* =================================
+   شخصیت بازیکن
+================================= */
 
 const player = new THREE.Group();
+
 world.add(player);
 
-const bodyMaterial = new THREE.MeshStandardMaterial({ color: 0x6758ff });
-const skinMaterial = new THREE.MeshStandardMaterial({ color: 0xe0ae83 });
+const bodyMaterial =
+  new THREE.MeshStandardMaterial({
+    color: 0x6758ff,
+    roughness: 0.7
+  });
+
+const skinMaterial =
+  new THREE.MeshStandardMaterial({
+    color: 0xe0ae83,
+    roughness: 0.8
+  });
+
+const legMaterial =
+  new THREE.MeshStandardMaterial({
+    color: 0x202c43,
+    roughness: 0.8
+  });
 
 const body = new THREE.Mesh(
   new THREE.BoxGeometry(5, 9, 3.5),
   bodyMaterial
 );
+
 body.position.y = 9;
 body.castShadow = true;
+
 player.add(body);
 
 const head = new THREE.Mesh(
-  new THREE.SphereGeometry(3.1, 12, 10),
+  new THREE.SphereGeometry(3.1, 16, 12),
   skinMaterial
 );
+
 head.position.y = 16;
 head.castShadow = true;
-player.add(head);
 
-const legMaterial = new THREE.MeshStandardMaterial({ color: 0x202c43 });
+player.add(head);
 
 const leftLeg = new THREE.Mesh(
   new THREE.BoxGeometry(1.8, 6, 2),
   legMaterial
 );
+
 leftLeg.position.set(-1.2, 3, 0);
+leftLeg.castShadow = true;
+
 player.add(leftLeg);
 
 const rightLeg = leftLeg.clone();
+
 rightLeg.position.x = 1.2;
+
 player.add(rightLeg);
 
 const leftArm = new THREE.Mesh(
   new THREE.BoxGeometry(1.6, 7, 1.8),
   bodyMaterial
 );
+
 leftArm.position.set(-3.4, 9, 0);
+
 player.add(leftArm);
 
 const rightArm = leftArm.clone();
+
 rightArm.position.x = 3.4;
+
 player.add(rightArm);
 
-/* CAMERA */
+/* =================================
+   دوربین سوم‌شخص
+================================= */
 
 let cameraYaw = 0;
 let cameraPitch = 0.28;
+
 const cameraDistance = 85;
 
 function updateCamera() {
+
   const target = new THREE.Vector3(
     player.position.x,
     player.position.y + 12,
     player.position.z
   );
 
-  const horizontal = cameraDistance * Math.cos(cameraPitch);
+  const horizontal =
+    cameraDistance * Math.cos(cameraPitch);
 
   camera.position.set(
     target.x - Math.sin(cameraYaw) * horizontal,
@@ -556,20 +875,30 @@ function updateCamera() {
   camera.lookAt(target);
 }
 
-/* MOVEMENT */
+/* =================================
+   حرکت بازیکن
+================================= */
 
 let joystickX = 0;
 let joystickY = 0;
+
 let isRunning = false;
 
 const clock = new THREE.Clock();
 
 function updatePlayer(delta) {
-  if (Math.abs(joystickX) < 0.08 && Math.abs(joystickY) < 0.08) {
+
+  if (
+    Math.abs(joystickX) < 0.08 &&
+    Math.abs(joystickY) < 0.08
+  ) {
     return;
   }
 
-  const speed = isRunning ? RUN_SPEED : PLAYER_SPEED;
+  const speed = isRunning
+    ? RUN_SPEED
+    : PLAYER_SPEED;
+
   const forward = -joystickY;
   const sideways = joystickX;
 
@@ -581,23 +910,49 @@ function updatePlayer(delta) {
     Math.cos(cameraYaw) * forward -
     Math.sin(cameraYaw) * sideways;
 
-  const length = Math.sqrt(moveX * moveX + moveZ * moveZ);
+  const length = Math.sqrt(
+    moveX * moveX + moveZ * moveZ
+  );
 
   if (length > 0) {
-    player.position.x += moveX / length * speed * delta;
-    player.position.z += moveZ / length * speed * delta;
-    player.rotation.y = Math.atan2(moveX, moveZ);
+
+    player.position.x +=
+      (moveX / length) * speed * delta;
+
+    player.position.z +=
+      (moveZ / length) * speed * delta;
+
+    player.rotation.y =
+      Math.atan2(moveX, moveZ);
+
+    const walking = Math.sin(
+      performance.now() * 0.012
+    ) * 0.35;
+
+    leftLeg.rotation.x = walking;
+    rightLeg.rotation.x = -walking;
+
+    leftArm.rotation.x = -walking;
+    rightArm.rotation.x = walking;
   }
 }
 
-/* JOYSTICK */
+/* =================================
+   جوی‌استیک لمسی
+================================= */
 
-const joystick = document.getElementById("joystick");
-const stick = document.getElementById("stick");
+const joystick =
+  document.getElementById("joystick");
+
+const stick =
+  document.getElementById("stick");
+
 let joystickPointer = null;
 
 function moveStick(event) {
+
   const rect = joystick.getBoundingClientRect();
+
   const centerX = rect.left + rect.width / 2;
   const centerY = rect.top + rect.height / 2;
 
@@ -605,50 +960,74 @@ function moveStick(event) {
   let dy = event.clientY - centerY;
 
   const maxDistance = rect.width * 0.32;
-  const distance = Math.sqrt(dx * dx + dy * dy);
+
+  const distance = Math.sqrt(
+    dx * dx + dy * dy
+  );
 
   if (distance > maxDistance) {
-    dx = dx / distance * maxDistance;
-    dy = dy / distance * maxDistance;
+
+    dx = (dx / distance) * maxDistance;
+    dy = (dy / distance) * maxDistance;
   }
 
   joystickX = dx / maxDistance;
   joystickY = dy / maxDistance;
-  stick.style.transform = `translate(${dx}px, ${dy}px)`;
+
+  stick.style.transform =
+    `translate(${dx}px, ${dy}px)`;
 }
 
 joystick.addEventListener("pointerdown", (event) => {
+
   joystickPointer = event.pointerId;
+
   joystick.setPointerCapture(event.pointerId);
+
   moveStick(event);
 });
 
 joystick.addEventListener("pointermove", (event) => {
-  if (event.pointerId === joystickPointer) moveStick(event);
+
+  if (event.pointerId === joystickPointer) {
+    moveStick(event);
+  }
 });
 
 function resetJoystick() {
+
   joystickPointer = null;
+
   joystickX = 0;
   joystickY = 0;
-  stick.style.transform = "translate(0px, 0px)";
+
+  stick.style.transform =
+    "translate(0px, 0px)";
 }
 
 joystick.addEventListener("pointerup", resetJoystick);
 joystick.addEventListener("pointercancel", resetJoystick);
 
-/* RUN BUTTON */
+/* =================================
+   دکمه دویدن
+================================= */
 
-const runButton = document.getElementById("runButton");
+const runButton =
+  document.getElementById("runButton");
 
 runButton.addEventListener("pointerdown", (event) => {
+
   event.preventDefault();
+
   isRunning = true;
+
   runButton.classList.add("active");
 });
 
 function stopRunning() {
+
   isRunning = false;
+
   runButton.classList.remove("active");
 }
 
@@ -656,24 +1035,36 @@ runButton.addEventListener("pointerup", stopRunning);
 runButton.addEventListener("pointercancel", stopRunning);
 runButton.addEventListener("pointerleave", stopRunning);
 
-/* CAMERA LOOK */
+/* =================================
+   چرخاندن دوربین با لمس
+================================= */
 
 let lookPointer = null;
+
 let lastLookX = 0;
 let lastLookY = 0;
 
 renderer.domElement.addEventListener("pointerdown", (event) => {
-  if (event.clientX < window.innerWidth * 0.42) return;
+
+  if (event.clientX < window.innerWidth * 0.42) {
+    return;
+  }
 
   lookPointer = event.pointerId;
+
   lastLookX = event.clientX;
   lastLookY = event.clientY;
 
-  renderer.domElement.setPointerCapture(event.pointerId);
+  renderer.domElement.setPointerCapture(
+    event.pointerId
+  );
 });
 
 renderer.domElement.addEventListener("pointermove", (event) => {
-  if (event.pointerId !== lookPointer) return;
+
+  if (event.pointerId !== lookPointer) {
+    return;
+  }
 
   const dx = event.clientX - lastLookX;
   const dy = event.clientY - lastLookY;
@@ -681,65 +1072,106 @@ renderer.domElement.addEventListener("pointermove", (event) => {
   cameraYaw -= dx * 0.005;
   cameraPitch += dy * 0.003;
 
-  cameraPitch = THREE.MathUtils.clamp(cameraPitch, -0.15, 0.85);
+  cameraPitch = THREE.MathUtils.clamp(
+    cameraPitch,
+    -0.15,
+    0.85
+  );
 
   lastLookX = event.clientX;
   lastLookY = event.clientY;
 });
 
 function stopLooking(event) {
-  if (event.pointerId === lookPointer) lookPointer = null;
+
+  if (event.pointerId === lookPointer) {
+    lookPointer = null;
+  }
 }
 
 renderer.domElement.addEventListener("pointerup", stopLooking);
 renderer.domElement.addEventListener("pointercancel", stopLooking);
 
-/* KEYBOARD */
+/* =================================
+   کنترل با صفحه‌کلید
+================================= */
 
 const keys = {};
 
 window.addEventListener("keydown", (event) => {
+
   keys[event.key.toLowerCase()] = true;
-  if (event.key === "Shift") isRunning = true;
+
+  if (event.key === "Shift") {
+    isRunning = true;
+  }
 });
 
 window.addEventListener("keyup", (event) => {
+
   keys[event.key.toLowerCase()] = false;
-  if (event.key === "Shift") isRunning = false;
+
+  if (event.key === "Shift") {
+    isRunning = false;
+  }
 });
 
 function updateKeyboard() {
+
   let x = 0;
   let y = 0;
 
   if (keys.w || keys.arrowup) y -= 1;
   if (keys.s || keys.arrowdown) y += 1;
+
   if (keys.a || keys.arrowleft) x -= 1;
   if (keys.d || keys.arrowright) x += 1;
 
   if (x !== 0 || y !== 0) {
+
     joystickX = x;
     joystickY = y;
+
   } else if (joystickPointer === null) {
+
     joystickX = 0;
     joystickY = 0;
   }
 }
 
-/* RESIZE */
+/* =================================
+   تغییر اندازه صفحه
+================================= */
 
 window.addEventListener("resize", () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
+
+  camera.aspect =
+    window.innerWidth / window.innerHeight;
+
   camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  renderer.setSize(
+    window.innerWidth,
+    window.innerHeight
+  );
+
+  renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio || 1, 2)
+  );
 });
 
-/* GAME LOOP */
+/* =================================
+   حلقه اجرای بازی
+================================= */
 
 function animate() {
+
   requestAnimationFrame(animate);
 
-  const delta = Math.min(clock.getDelta(), 0.05);
+  const delta = Math.min(
+    clock.getDelta(),
+    0.05
+  );
 
   updateKeyboard();
   updatePlayer(delta);
@@ -748,39 +1180,59 @@ function animate() {
   renderer.render(scene, camera);
 }
 
-/* START */
+/* =================================
+   شروع بازی
+================================= */
 
 async function startGame() {
+
   try {
-    loadingMessage.textContent = "Loading the real map...";
+
+    loadingMessage.textContent =
+      "در حال بارگذاری نقشه شهرک آزادی...";
 
     const featureCount = await loadMap();
 
-    statusElement.textContent = "Map loaded: " + featureCount;
+    statusElement.textContent =
+      "تعداد عوارض نقشه: " + featureCount;
+
+    loadingMessage.textContent =
+      "در حال بارگذاری مدل ساختمان‌ها...";
 
     await loadBuildings();
 
-    loadingMessage.textContent = "Preparing your city...";
+    loadingMessage.textContent =
+      "در حال آماده‌سازی دنیای بازی...";
 
     player.position.set(0, 0, 0);
+
     updateCamera();
 
     loading.style.display = "none";
-    statusElement.textContent = "Shahrak-e Azadi loaded";
+
+    statusElement.textContent =
+      "شهرک آزادی آماده است";
 
     animate();
 
   } catch (error) {
+
     console.error(error);
 
-    loadingMessage.textContent = "The city could not load.";
-    loadingError.textContent = error.message || String(error);
-    statusElement.textContent = "Loading failed";
+    loadingMessage.textContent =
+      "بارگذاری شهر با مشکل روبه‌رو شد.";
+
+    loadingError.textContent =
+      error.message || String(error);
+
+    statusElement.textContent =
+      "خطا در بارگذاری";
   }
 }
 
 startGame();
+
 </script>
 
 </body>
-</html>
+  </html>
