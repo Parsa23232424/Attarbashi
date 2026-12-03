@@ -5,20 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
 <title>سایت هدف | هر روز یک قدم جلوتر</title>
-<meta name="description" content="سایت هدف؛ برای ساخت هدف‌ها، عادت‌های بهتر و استفاده از ابزارهای کاربردی.">
+<meta name="description" content="سایت هدف؛ هدف‌های روزانه، عادت‌های خوب و ابزارهای کاربردی.">
 <meta name="keywords" content="سایت هدف, هدف روزانه, بازی آنلاین, ابزار آنلاین">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#07090f">
 
 <link rel="canonical" href="https://hadaf.site/">
 <link rel="manifest" href="./manifest.json">
-<script src="https://kit.fontawesome.com/93e2610dd0.js" crossorigin="anonymous"></script>
 
 <meta property="og:title" content="سایت هدف | هر روز یک قدم جلوتر">
-<meta property="og:description" content="هدف‌هایت را دنبال کن، عادت‌های بهتر بساز و پیشرفتت را ببین.">
+<meta property="og:description" content="هدف‌هایت را دنبال کن و هر روز یک قدم جلوتر برو.">
 <meta property="og:image" content="https://hadaf.site/logo.png">
 <meta property="og:url" content="https://hadaf.site/">
 <meta property="og:type" content="website">
+
+<script src="https://kit.fontawesome.com/93e2610dd0.js" crossorigin="anonymous"></script>
 
 <style>
 :root {
@@ -29,6 +30,8 @@
     --muted:#8f98a9;
     --primary:#6758ff;
     --primary-2:#5146da;
+    --orange:#ff7a32;
+    --green:#22c55e;
 }
 
 * {
@@ -38,12 +41,13 @@
 
 html {
     scroll-behavior:smooth;
+    scroll-padding-top:20px;
 }
 
 body {
     margin:0;
     min-height:100vh;
-    padding-bottom:100px;
+    padding-bottom:110px;
     color:var(--text);
     font-family:Tahoma,"Segoe UI",Arial,sans-serif;
     background:
@@ -52,14 +56,25 @@ body {
         var(--bg);
 }
 
-button {
+button,
+input,
+textarea {
     font-family:inherit;
 }
 
+button {
+    appearance:none;
+    -webkit-appearance:none;
+}
+
+a {
+    color:inherit;
+}
+
 .app {
-    width:min(940px,95%);
+    width:min(760px,94%);
     margin:auto;
-    padding:14px 0 36px;
+    padding:18px 0 45px;
 }
 
 .topbar {
@@ -67,7 +82,7 @@ button {
     align-items:center;
     justify-content:space-between;
     gap:15px;
-    margin-bottom:20px;
+    margin-bottom:30px;
     direction:ltr;
 }
 
@@ -76,6 +91,7 @@ button {
     align-items:center;
     gap:11px;
     direction:rtl;
+    min-width:0;
 }
 
 .logo {
@@ -84,6 +100,7 @@ button {
     display:flex;
     align-items:center;
     justify-content:center;
+    flex-shrink:0;
     overflow:hidden;
     border-radius:16px;
     background:rgba(103,88,255,.08);
@@ -113,6 +130,7 @@ button {
     align-items:center;
     gap:9px;
     direction:rtl;
+    min-width:0;
     cursor:pointer;
 }
 
@@ -147,6 +165,8 @@ button {
 
 .hero-badge {
     display:inline-flex;
+    align-items:center;
+    gap:7px;
     padding:7px 11px;
     margin-bottom:12px;
     border-radius:999px;
@@ -160,7 +180,7 @@ button {
     margin:0;
     max-width:600px;
     font-size:clamp(32px,7vw,49px);
-    line-height:1.35;
+    line-height:1.5;
 }
 
 .hero h1 span {
@@ -171,7 +191,7 @@ button {
     margin:10px 0 0;
     max-width:570px;
     color:var(--muted);
-    line-height:1.9;
+    line-height:2;
     font-size:13px;
 }
 
@@ -210,6 +230,7 @@ button {
     font-size:18px;
     font-weight:800;
     line-height:1.7;
+    overflow-wrap:anywhere;
 }
 
 .goal-arrow {
@@ -227,12 +248,13 @@ button {
 
 .goal-stats {
     display:grid;
-    grid-template-columns:repeat(3,1fr);
+    grid-template-columns:repeat(3,minmax(0,1fr));
     gap:8px;
     margin-top:17px;
 }
 
 .goal-stat {
+    min-width:0;
     padding:11px 5px;
     text-align:center;
     border-radius:14px;
@@ -259,7 +281,8 @@ button {
 
 .goal-button {
     width:100%;
-    padding:14px;
+    min-height:48px;
+    padding:13px;
     margin-top:13px;
     border:none;
     border-radius:15px;
@@ -268,6 +291,12 @@ button {
     cursor:pointer;
     font-size:13px;
     font-weight:800;
+    transition:filter .2s,transform .2s;
+}
+
+.goal-button:active {
+    transform:scale(.985);
+    filter:brightness(1.15);
 }
 
 .section {
@@ -279,6 +308,7 @@ button {
     display:flex;
     align-items:center;
     justify-content:space-between;
+    gap:10px;
     margin:0 2px 13px;
 }
 
@@ -287,35 +317,41 @@ button {
     font-size:20px;
 }
 
+.section-head h2 i {
+    margin-left:5px;
+    color:#a79fff;
+}
+
 .section-head span {
     color:var(--muted);
     font-size:10px;
 }
 
 .game-center-card {
-    min-height:118px;
-    padding:19px;
+    min-height:125px;
+    padding:20px;
     display:flex;
     align-items:center;
-    gap:15px;
+    gap:16px;
     border-radius:22px;
-    border:1px solid rgba(139,128,255,.22);
+    border:1px solid rgba(139,128,255,.23);
     background:
         radial-gradient(circle at 100% 0%,rgba(103,88,255,.20),transparent 48%),
         linear-gradient(145deg,rgba(18,22,34,.98),rgba(11,14,22,.98));
     color:var(--text);
     text-decoration:none;
     box-shadow:0 16px 45px rgba(0,0,0,.22);
-    transition:transform .18s ease,border-color .18s ease;
+    transition:transform .2s,border-color .2s;
 }
 
 .game-center-card:active {
     transform:scale(.985);
+    border-color:#8b80ff;
 }
 
 .game-center-icon {
-    width:58px;
-    height:58px;
+    width:60px;
+    height:60px;
     flex-shrink:0;
     display:flex;
     align-items:center;
@@ -324,7 +360,7 @@ button {
     color:#d8d3ff;
     background:rgba(103,88,255,.16);
     border:1px solid rgba(139,128,255,.22);
-    font-size:27px;
+    font-size:28px;
 }
 
 .game-center-copy {
@@ -334,25 +370,27 @@ button {
 
 .game-center-copy strong {
     display:block;
-    font-size:15px;
+    font-size:16px;
+    line-height:1.7;
 }
 
 .game-center-copy span {
     display:block;
-    margin-top:7px;
+    margin-top:6px;
     color:var(--muted);
     font-size:10px;
-    line-height:1.8;
+    line-height:1.9;
 }
 
 .game-center-arrow {
+    flex-shrink:0;
     color:#a79fff;
-    font-size:18px;
+    font-size:19px;
 }
 
 .tools {
     display:grid;
-    grid-template-columns:repeat(2,1fr);
+    grid-template-columns:repeat(2,minmax(0,1fr));
     gap:10px;
 }
 
@@ -367,7 +405,7 @@ button {
     border:1px solid var(--border);
     background:var(--card);
     cursor:pointer;
-    transition:.2s;
+    transition:transform .2s,border-color .2s;
 }
 
 .tool-card:active {
@@ -398,14 +436,14 @@ button {
 .tool-title {
     font-size:13px;
     font-weight:800;
-    line-height:1.5;
+    line-height:1.7;
 }
 
 .tool-sub {
     margin-top:5px;
     color:var(--muted);
     font-size:9px;
-    line-height:1.6;
+    line-height:1.8;
 }
 
 .resalat-card {
@@ -430,6 +468,61 @@ button {
     font-size:23px;
 }
 
+.habits-card {
+    min-height:110px;
+    padding:19px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    border:1px solid rgba(34,197,94,.14);
+    border-radius:21px;
+    background:
+        radial-gradient(circle at 100% 0%,rgba(34,197,94,.10),transparent 45%),
+        var(--card);
+    color:var(--text);
+    text-decoration:none;
+    transition:transform .2s;
+}
+
+.habits-card:active {
+    transform:scale(.985);
+}
+
+.habits-icon {
+    width:52px;
+    height:52px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:16px;
+    color:#86efac;
+    background:rgba(34,197,94,.10);
+    font-size:23px;
+}
+
+.habits-copy {
+    flex:1;
+    min-width:0;
+}
+
+.habits-copy strong {
+    display:block;
+    font-size:15px;
+}
+
+.habits-copy span {
+    display:block;
+    margin-top:6px;
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.8;
+}
+
+.habits-arrow {
+    color:#86efac;
+}
+
 .about {
     margin-top:26px;
     text-align:center;
@@ -450,6 +543,7 @@ button {
 
 .logout {
     width:100%;
+    min-height:45px;
     margin-top:17px;
     padding:13px;
     border:1px solid rgba(239,68,68,.12);
@@ -479,11 +573,11 @@ footer {
     right:50%;
     bottom:max(12px,env(safe-area-inset-bottom));
     transform:translateX(50%);
-    width:min(520px,92%);
-    height:68px;
+    width:min(570px,94%);
+    min-height:68px;
     padding:7px 8px;
     display:grid;
-    grid-template-columns:repeat(6,1fr);
+    grid-template-columns:repeat(6,minmax(0,1fr));
     gap:5px;
     border:1px solid rgba(255,255,255,.08);
     border-radius:22px;
@@ -494,12 +588,16 @@ footer {
 }
 
 .nav-item {
+    min-width:0;
+    min-height:52px;
+    padding:5px 2px;
     border:none;
     border-radius:16px;
     color:var(--muted);
     background:transparent;
     cursor:pointer;
     font-size:9px;
+    white-space:nowrap;
 }
 
 .nav-item span {
@@ -518,26 +616,6 @@ footer {
         grid-template-columns:1fr;
     }
 
-    .game-center-card {
-        min-height:105px;
-    }
-}
-
-@media(max-width:420px) {
-    .game-center-card {
-        padding:15px;
-        gap:11px;
-    }
-
-    .game-center-icon {
-        width:50px;
-        height:50px;
-    }
-
-    .top-account-name {
-        max-width:90px;
-    }
-
     .bottom-nav {
         width:96%;
         gap:2px;
@@ -545,6 +623,74 @@ footer {
 
     .nav-item {
         font-size:8px;
+    }
+}
+
+@media(max-width:420px) {
+    .app {
+        width:92%;
+    }
+
+    .hero h1 {
+        font-size:34px;
+    }
+
+    .card {
+        padding:17px;
+    }
+
+    .goal-name {
+        font-size:16px;
+    }
+
+    .top-account-name {
+        max-width:95px;
+        font-size:12px;
+    }
+
+    .brand small {
+        display:none;
+    }
+
+    .game-center-card {
+        min-height:112px;
+        padding:15px;
+        gap:11px;
+    }
+
+    .game-center-icon {
+        width:51px;
+        height:51px;
+        border-radius:15px;
+        font-size:24px;
+    }
+
+    .game-center-copy strong {
+        font-size:14px;
+    }
+
+    .bottom-nav {
+        min-height:66px;
+        padding:6px 4px;
+    }
+
+    .nav-item {
+        font-size:7px;
+    }
+
+    .nav-item span {
+        font-size:16px;
+        margin-bottom:3px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior:auto !important;
+        transition:none !important;
+        animation:none !important;
     }
 }
 </style>
@@ -556,9 +702,16 @@ footer {
 
 <header class="topbar">
 
+    <div class="top-account" onclick="goAccount()">
+        <button class="account-button" type="button" aria-label="حساب کاربری">
+            <i class="fa-solid fa-user"></i>
+        </button>
+        <div class="top-account-name" id="accountName">مهمان</div>
+    </div>
+
     <div class="brand">
         <div class="logo">
-            <img src="logo.png" alt="لوگوی هدف">
+            <img src="logo.png" alt="لوگوی سایت هدف">
         </div>
 
         <div>
@@ -567,18 +720,14 @@ footer {
         </div>
     </div>
 
-    <div class="top-account" onclick="goAccount()">
-        <span class="top-account-name" id="accountName">در حال بارگذاری...</span>
-        <button class="account-button" type="button">
-            <i class="fa-solid fa-user"></i>
-        </button>
-    </div>
-
 </header>
 
 <section class="hero">
 
-    <div class="hero-badge">سایت هدف</div>
+    <div class="hero-badge">
+        <i class="fa-solid fa-bolt"></i>
+        سایت هدف
+    </div>
 
     <h1>
         روی هدفت
@@ -586,8 +735,8 @@ footer {
     </h1>
 
     <p>
-        هدف‌هایت را مشخص کن، عادت‌های خوب بساز
-        و هر روز یک قدم جلوتر برو.
+        هدفت رو مشخص کن، هر روز ادامه بده،
+        Streak بساز و در کنارش از ابزارها و امکانات سایت هدف استفاده کن.
     </p>
 
 </section>
@@ -596,23 +745,31 @@ footer {
 
     <div class="goal-top">
         <div>
-            <div class="goal-label"><i class="fa-solid fa-bullseye"></i> هدف من</div>
+            <div class="goal-label">
+                <i class="fa-solid fa-bullseye"></i>
+                هدف من
+            </div>
+
             <div class="goal-name" id="goalName">در حال دریافت...</div>
         </div>
 
-        <div class="goal-arrow">‹</div>
+        <div class="goal-arrow">
+            <i class="fa-solid fa-chevron-left"></i>
+        </div>
     </div>
 
     <div class="goal-stats">
 
         <div class="goal-stat fire">
             <strong id="streak">0</strong>
-            <i class="fa-solid fa-fire"></i> Streak
+            <i class="fa-solid fa-fire"></i>
+            Streak
         </div>
 
         <div class="goal-stat best">
             <strong id="bestStreak">0</strong>
-            <i class="fa-solid fa-trophy"></i> رکورد
+            <i class="fa-solid fa-trophy"></i>
+            رکورد
         </div>
 
         <div class="goal-stat">
@@ -624,18 +781,48 @@ footer {
 
     <button
         class="goal-button"
+        type="button"
         onclick="event.stopPropagation();location.href='goals.html'"
     >
         رفتن به هدف من
+        <i class="fa-solid fa-arrow-left"></i>
     </button>
 
 </section>
 
-<section class="section" id="gameCenter">
+<section class="section" id="habits">
 
     <div class="section-head">
-        <h2><i class="fa-solid fa-gamepad"></i> بازی‌ها</h2>
-        <span>بخش سرگرمی هدف</span>
+        <h2>
+            <i class="fa-solid fa-fire"></i>
+            عادت‌های من
+        </h2>
+        <span>هر روز بهتر شو</span>
+    </div>
+
+    <a class="habits-card" href="habits.html">
+        <div class="habits-icon">
+            <i class="fa-solid fa-calendar-check"></i>
+        </div>
+
+        <div class="habits-copy">
+            <strong>مدیریت عادت‌ها</strong>
+            <span>عادت‌های خوب بساز و پیشرفت روزانه‌ات را دنبال کن.</span>
+        </div>
+
+        <i class="fa-solid fa-chevron-left habits-arrow"></i>
+    </a>
+
+</section>
+
+<section class="section" id="games">
+
+    <div class="section-head">
+        <h2>
+            <i class="fa-solid fa-gamepad"></i>
+            بازی‌ها
+        </h2>
+        <span>یه استراحت کوتاه</span>
     </div>
 
     <a class="game-center-card" href="game-center.html">
@@ -644,11 +831,11 @@ footer {
         </div>
 
         <div class="game-center-copy">
-            <strong>رفتن به مرکز بازی‌ها</strong>
-            <span>همه بازی‌های هدف را در یک صفحه پیدا کن</span>
+            <strong>مرکز بازی‌ها</strong>
+            <span>تمام بازی‌های هدف را اینجا پیدا کن و بازی مورد علاقه‌ات را انتخاب کن.</span>
         </div>
 
-        <i class="fa-solid fa-arrow-left game-center-arrow"></i>
+        <i class="fa-solid fa-chevron-left game-center-arrow"></i>
     </a>
 
 </section>
@@ -656,7 +843,10 @@ footer {
 <section class="section" id="tools">
 
     <div class="section-head">
-        <h2>ابزارها</h2>
+        <h2>
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            ابزارها
+        </h2>
         <span>سریع و کاربردی</span>
     </div>
 
@@ -675,7 +865,10 @@ footer {
                 </div>
             </div>
 
-            <div class="goal-arrow">‹</div>
+            <div class="goal-arrow">
+                <i class="fa-solid fa-chevron-left"></i>
+            </div>
+
         </div>
 
         <div class="tool-card" onclick="goTo('qr.html')">
@@ -691,7 +884,10 @@ footer {
                 </div>
             </div>
 
-            <div class="goal-arrow">‹</div>
+            <div class="goal-arrow">
+                <i class="fa-solid fa-chevron-left"></i>
+            </div>
+
         </div>
 
     </div>
@@ -708,17 +904,23 @@ footer {
         ابزارهای کاربردی آنلاینه.
     </p>
 
-    <button class="logout download-button" onclick="location.href='download.html'">
-        <i class="fa-solid fa-download"></i>
+    <button
+        class="logout download-button"
+        type="button"
+        onclick="location.href='download.html'"
+    >
+        <i class="fa-solid fa-mobile-screen-button"></i>
         دانلود اپلیکیشن هدف
     </button>
 
     <button
         class="logout"
         id="logoutButton"
+        type="button"
         onclick="logout()"
         style="display:none"
     >
+        <i class="fa-solid fa-right-from-bracket"></i>
         خروج از حساب
     </button>
 
@@ -732,27 +934,32 @@ footer {
 
 <nav class="bottom-nav">
 
-    <button class="nav-item active" onclick="goHome()">
-        <span>⌂</span>
+    <button class="nav-item active" type="button" onclick="goHome()">
+        <span><i class="fa-solid fa-house"></i></span>
         خانه
     </button>
 
-    <button class="nav-item" onclick="location.href='goals.html'">
+    <button class="nav-item" type="button" onclick="location.href='goals.html'">
         <span><i class="fa-solid fa-bullseye"></i></span>
         هدف من
     </button>
 
-    <button class="nav-item" onclick="scrollToSection('tools')">
+    <button class="nav-item" type="button" onclick="location.href='habits.html'">
+        <span><i class="fa-solid fa-fire"></i></span>
+        عادت‌ها
+    </button>
+
+    <button class="nav-item" type="button" onclick="location.href='game-center.html'">
+        <span><i class="fa-solid fa-gamepad"></i></span>
+        بازی‌ها
+    </button>
+
+    <button class="nav-item" type="button" onclick="scrollToSection('tools')">
         <span><i class="fa-solid fa-screwdriver-wrench"></i></span>
         ابزارها
     </button>
 
-    <button class="nav-item" onclick="location.href='game-center.html'">
-        <span><i class="fa-solid fa-gamepad"></i></span>
-        مرکز بازی‌ها
-    </button>
-
-    <button class="nav-item" onclick="location.href='pico-lab.html'">
+    <button class="nav-item" type="button" onclick="location.href='pico-lab.html'">
         <span><i class="fa-solid fa-robot"></i></span>
         پیکو
     </button>
@@ -760,8 +967,9 @@ footer {
 </nav>
 
 <script>
-const API_URL =
-"https://script.google.com/macros/s/AKfycbxA6cb5J_oVT-qqsEqfPhTIHT6H9uqIWAzs0lRqA64sfpZ9ElmcjzVbBCFkf1Q5GGrihQ/exec";
+"use strict";
+
+const API_URL = "https://script.google.com/macros/s/AKfycbxA6cb5J_oVT-qqsEqfPhTIHT6H9uqIWAzs0lRqA64sfpZ9ElmcjzVbBCFkf1Q5GGrihQ/exec";
 
 function getUser() {
     try {
@@ -810,14 +1018,7 @@ function goAccount() {
         return;
     }
 
-    const name =
-        user.username ||
-        user.display_name ||
-        user.name ||
-        "دوست هدف";
-
-    document.getElementById("accountName").textContent =
-        "سلام " + name + " 👋";
+    location.href = "profile.html";
 }
 
 function logout() {
@@ -979,8 +1180,17 @@ function scrollToSection(id) {
         block:"start"
     });
 
-    if (id === "games") setActiveNav(2);
-    if (id === "tools") setActiveNav(3);
+    if (id === "tools") {
+        setActiveNav(4);
+    }
+
+    if (id === "games") {
+        setActiveNav(3);
+    }
+
+    if (id === "habits") {
+        setActiveNav(2);
+    }
 }
 
 function setActiveNav(index) {
