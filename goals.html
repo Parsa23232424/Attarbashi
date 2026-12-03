@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -6,20 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07090f">
 <meta name="description" content="هدف‌هایت را بساز و هر روز یک قدم جلوتر برو.">
-<title>هدف من 🎯 | سایت هدف</title>
+<title>هدف من | سایت هدف</title>
 <link rel="manifest" href="./manifest.json">
+<script src="https://kit.fontawesome.com/93e2610dd0.js" crossorigin="anonymous"></script>
 
 <style>
 :root{
---bg:#07090f;--border:rgba(255,255,255,.075);
---text:#f8fafc;--muted:#8f98a9;
---primary:#6758ff;--primary2:#5146da;
---orange:#ff7a32;--green:#22c55e;--red:#ef4444
+--bg:#07090f;
+--border:rgba(255,255,255,.075);
+--text:#f8fafc;
+--muted:#8f98a9;
+--primary:#6758ff;
+--primary2:#5146da;
+--orange:#ff7a32;
+--green:#22c55e;
+--red:#ef4444
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{
-margin:0;min-height:100vh;padding-bottom:105px;color:var(--text);
+margin:0;min-height:100vh;padding-bottom:110px;color:var(--text);
 font-family:Tahoma,"Segoe UI",Arial,sans-serif;
 background:
 radial-gradient(circle at 85% -5%,rgba(103,88,255,.16),transparent 28%),
@@ -51,7 +56,8 @@ white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 }
 .page-header{margin-bottom:22px}
 .page-badge{
-display:inline-flex;padding:7px 11px;margin-bottom:12px;border-radius:999px;
+display:inline-flex;align-items:center;gap:7px;
+padding:7px 11px;margin-bottom:12px;border-radius:999px;
 color:#c9c3ff;background:rgba(103,88,255,.10);
 border:1px solid rgba(103,88,255,.20);font-size:11px
 }
@@ -72,7 +78,7 @@ border:1px solid var(--border);box-shadow:0 16px 50px rgba(0,0,0,.22)
 .fire-icon{
 width:65px;height:65px;display:flex;align-items:center;justify-content:center;
 flex-shrink:0;border-radius:20px;background:rgba(255,122,50,.09);
-border:1px solid rgba(255,122,50,.16);font-size:34px
+border:1px solid rgba(255,122,50,.16);font-size:27px;color:#ff9b60
 }
 .streak-number{font-size:43px;line-height:1;font-weight:900}
 .streak-label{margin-top:7px;color:var(--muted);font-size:11px}
@@ -89,6 +95,7 @@ border:1px solid var(--border);box-shadow:0 16px 50px rgba(0,0,0,.22)
 }
 .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
 .section-head h2{margin:0;font-size:19px}
+.section-head h2 i{margin-left:6px;color:#a79fff}
 .section-head span{color:var(--muted);font-size:10px}
 .input-label{display:block;margin-bottom:8px;color:var(--muted);font-size:10px}
 .goal-input{
@@ -118,7 +125,7 @@ linear-gradient(145deg,rgba(18,22,34,.98),rgba(11,14,22,.98))
 .goal-target-icon{
 width:48px;height:48px;display:flex;align-items:center;justify-content:center;
 flex-shrink:0;border-radius:15px;background:rgba(103,88,255,.10);
-border:1px solid rgba(103,88,255,.12);font-size:23px
+border:1px solid rgba(103,88,255,.12);font-size:21px;color:#b7afff
 }
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
 .stat{
@@ -144,7 +151,7 @@ border:1px solid rgba(239,68,68,.12);color:#fca5a5;
 background:rgba(239,68,68,.045);cursor:pointer;font-size:11px
 }
 .login-card,.empty-card{text-align:center;padding:28px 20px}
-.login-icon,.empty-icon{font-size:38px;margin-bottom:9px}
+.login-icon,.empty-icon{font-size:38px;margin-bottom:9px;color:#a79fff}
 .login-card h2,.empty-card h2{margin:0;font-size:17px}
 .login-card p,.empty-card p{margin:8px 0 0;color:var(--muted);font-size:11px;line-height:1.9}
 .loading-card{text-align:center;padding:25px}
@@ -159,14 +166,14 @@ footer{padding:28px 0 8px;text-align:center;color:#596171;font-size:10px}
 .bottom-nav{
 position:fixed;z-index:100;right:50%;
 bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(50%);
-width:min(520px,92%);height:68px;padding:7px 8px;display:grid;
-grid-template-columns:repeat(5,1fr);gap:5px;
+width:min(570px,94%);min-height:68px;padding:7px 8px;display:grid;
+grid-template-columns:repeat(6,1fr);gap:4px;
 border:1px solid rgba(255,255,255,.08);border-radius:22px;
 background:rgba(13,16,25,.93);backdrop-filter:blur(18px);
-box-shadow:0 15px 45px rgba(0,0,0,.45)
+-webkit-backdrop-filter:blur(18px);box-shadow:0 15px 45px rgba(0,0,0,.45)
 }
-.nav-item{border:0;border-radius:16px;color:var(--muted);background:transparent;cursor:pointer;font-size:9px}
-.nav-item span{display:block;margin-bottom:4px;font-size:18px}
+.nav-item{min-width:0;border:0;border-radius:15px;color:var(--muted);background:transparent;cursor:pointer;font-size:9px;white-space:nowrap}
+.nav-item span{display:block;margin-bottom:4px;font-size:17px}
 .nav-item.active{color:white;background:rgba(103,88,255,.13)}
 .message{
 position:fixed;z-index:500;left:50%;bottom:95px;transform:translateX(-50%) translateY(20px);
@@ -182,7 +189,10 @@ transition:.25s;font-size:11px
 .top-account-name{max-width:95px;font-size:12px}
 .page-header h1{font-size:34px}.card{padding:17px}
 .goal-title{font-size:17px}.streak-number{font-size:37px}
-.fire-icon{width:58px;height:58px;font-size:29px}.stats{gap:6px}
+.fire-icon{width:58px;height:58px;font-size:25px}.stats{gap:6px}
+.bottom-nav{width:96%;gap:2px}
+.nav-item{font-size:7px}
+.nav-item span{font-size:15px}
 }
 </style>
 </head>
@@ -192,7 +202,9 @@ transition:.25s;font-size:11px
 
 <header class="topbar">
     <div class="top-account" onclick="goAccount()">
-        <button class="account-button" type="button" aria-label="حساب کاربری">👤</button>
+        <button class="account-button" type="button" aria-label="حساب کاربری">
+            <i class="fa-solid fa-user"></i>
+        </button>
         <div class="top-account-name" id="accountName">مهمان</div>
     </div>
 
@@ -203,21 +215,21 @@ transition:.25s;font-size:11px
 </header>
 
 <section class="page-header">
-    <div class="page-badge">🎯 هدف روزانه</div>
+    <div class="page-badge"><i class="fa-solid fa-bullseye"></i> هدف روزانه</div>
     <h1>هدف <span>من</span></h1>
     <p>هر روز یک قدم جلوتر برو و برای رسیدن به هدف‌هایت تلاش کن.</p>
 </section>
 
 <section class="streak-card">
     <div class="streak-main">
-        <div class="fire-icon">🎯</div>
+        <div class="fire-icon"><i class="fa-solid fa-bullseye"></i></div>
         <div>
             <div class="streak-number" id="activeGoalsCount">0</div>
             <div class="streak-label">هدف فعال من</div>
         </div>
     </div>
     <div class="best-box">
-        <span>🏆 هدف تکمیل‌شده</span>
+        <span><i class="fa-solid fa-trophy"></i> هدف تکمیل‌شده</span>
         <strong id="completedGoalsCount">0</strong>
     </div>
 </section>
@@ -225,17 +237,18 @@ transition:.25s;font-size:11px
 <div id="content">
 
     <section class="card login-card hidden" id="loginCard">
-        <div class="login-icon">🔐</div>
+        <div class="login-icon"><i class="fa-solid fa-lock"></i></div>
         <h2>اول وارد حساب شو</h2>
         <p>برای ساخت و ذخیره هدف‌هایت، وارد حساب کاربری هدف شو.</p>
         <button class="primary-button" type="button" onclick="location.href='login.html'">
+            <i class="fa-solid fa-right-to-bracket"></i>
             ورود به حساب
         </button>
     </section>
 
     <section class="card hidden" id="createCard">
         <div class="section-head">
-            <h2>🎯 هدف جدید</h2>
+            <h2><i class="fa-solid fa-plus-circle"></i> هدف جدید</h2>
             <span>هدف تازه بساز</span>
         </div>
 
@@ -250,12 +263,13 @@ transition:.25s;font-size:11px
         >
 
         <button class="primary-button" id="createButton" type="button" onclick="createGoal()">
-            🚀 ساختن هدف
+            <i class="fa-solid fa-rocket"></i>
+            ساختن هدف
         </button>
     </section>
 
     <section class="card empty-card hidden" id="emptyCard">
-        <div class="empty-icon">🎯</div>
+        <div class="empty-icon"><i class="fa-solid fa-bullseye"></i></div>
         <h2>هنوز هدفی نساختی</h2>
         <p>یک هدف کوچک بنویس و از همین امروز شروع کن.</p>
     </section>
@@ -275,19 +289,22 @@ transition:.25s;font-size:11px
 
 <nav class="bottom-nav">
     <button class="nav-item" type="button" onclick="location.href='index.html'">
-        <span>⌂</span>خانه
+        <span><i class="fa-solid fa-house"></i></span>خانه
     </button>
     <button class="nav-item active" type="button">
-        <span>◎</span>هدف من
+        <span><i class="fa-solid fa-bullseye"></i></span>هدف من
     </button>
-    <button class="nav-item" type="button" onclick="location.href='index.html#games'">
-        <span>🎮</span>بازی‌ها
+    <button class="nav-item" type="button" onclick="location.href='habits.html'">
+        <span><i class="fa-solid fa-fire"></i></span>عادت‌ها
+    </button>
+    <button class="nav-item" type="button" onclick="location.href='game-center.html'">
+        <span><i class="fa-solid fa-gamepad"></i></span>بازی‌ها
     </button>
     <button class="nav-item" type="button" onclick="location.href='index.html#tools'">
-        <span>◈</span>ابزارها
+        <span><i class="fa-solid fa-screwdriver-wrench"></i></span>ابزارها
     </button>
-    <button class="nav-item" type="button" onclick="location.href='pico.html'">
-        <span>🤖</span>پیکو
+    <button class="nav-item" type="button" onclick="location.href='pico-lab.html'">
+        <span><i class="fa-solid fa-robot"></i></span>پیکو
     </button>
 </nav>
 
@@ -333,7 +350,7 @@ function goAccount() {
         return;
     }
 
-    showMessage("سلام " + (user.username || user.name || "دوست هدف") + " 👋");
+    location.href = "profile.html";
 }
 
 function showMessage(text) {
@@ -482,10 +499,15 @@ function renderGoals() {
         card.innerHTML = `
             <div class="goal-title-row">
                 <div>
-                    <div class="goal-small-label">🎯 هدف ${index + 1}</div>
+                    <div class="goal-small-label">
+                        <i class="fa-solid fa-bullseye"></i>
+                        هدف ${index + 1}
+                    </div>
                     <div class="goal-title">${escapeHTML(title)}</div>
                 </div>
-                <div class="goal-target-icon">🎯</div>
+                <div class="goal-target-icon">
+                    <i class="fa-solid fa-flag-checkered"></i>
+                </div>
             </div>
 
             <div class="stats">
@@ -513,10 +535,10 @@ function renderGoals() {
             >
                 ${
                     completed
-                    ? "✅ هدف تکمیل شده است"
+                    ? "هدف تکمیل شده است"
                     : busy
                     ? "در حال ثبت..."
-                    : "🏆 تکمیل این هدف"
+                    : "تکمیل این هدف"
                 }
             </button>
 
@@ -526,6 +548,7 @@ function renderGoals() {
                 data-action="delete"
                 ${busy || !id ? "disabled" : ""}
             >
+                <i class="fa-solid fa-trash"></i>
                 ${busy ? "در حال انجام..." : "حذف این هدف"}
             </button>
         `;
@@ -630,7 +653,7 @@ async function createGoal() {
     creating = true;
 
     $("createButton").disabled = true;
-    $("createButton").textContent = "در حال ساخت...";
+    $("createButton").innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> در حال ساخت...';
 
     try {
         const result = await callAPI({
@@ -655,7 +678,7 @@ async function createGoal() {
     } finally {
         creating = false;
         $("createButton").disabled = false;
-        $("createButton").textContent = "🚀 ساختن هدف";
+        $("createButton").innerHTML = '<i class="fa-solid fa-rocket"></i> ساختن هدف';
     }
 }
 
@@ -689,7 +712,7 @@ async function completeGoal(goalId) {
             throw new Error(apiMessage(result, "تکمیل هدف ناموفق بود."));
         }
 
-        showMessage("🎉 هدف با موفقیت تکمیل شد.");
+        showMessage("هدف با موفقیت تکمیل شد.");
 
         await loadGoals();
 
