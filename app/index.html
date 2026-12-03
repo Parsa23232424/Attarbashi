@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07090f">
+  <meta name="description" content="اپلیکیشن هدف؛ هر روز یک قدم جلوتر">
+  <title>هدف | اپلیکیشن</title>
+
+  <link rel="icon" href="../logo.ico">
+  <link rel="apple-touch-icon" href="../logo-192.png">
+
+  <script src="https://kit.fontawesome.com/93e2610dd0.js" crossorigin="anonymous"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #07090f;
+      --card: #10131d;
+      --border: #202432;
+      --purple: #6758ff;
+      --text: #ffffff;
+      --muted: #9298aa;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Tahoma, Arial, sans-serif;
+      padding: 22px 18px 35px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 38px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 43px;
+      height: 43px;
+      object-fit: contain;
+    }
+
+    .brand h1 {
+      font-size: 21px;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    .profile {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      color: white;
+      text-decoration: none;
+      background: var(--card);
+      font-size: 18px;
+    }
+
+    .welcome {
+      margin-bottom: 30px;
+    }
+
+    .welcome h2 {
+      font-size: 27px;
+      margin-bottom: 10px;
+    }
+
+    .welcome p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .section-title {
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    .feature {
+      min-height: 130px;
+      padding: 19px;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      background: var(--card);
+      color: white;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: .2s;
+    }
+
+    .feature:active {
+      transform: scale(.97);
+    }
+
+    .feature i {
+      font-size: 23px;
+      color: var(--purple);
+      margin-bottom: 17px;
+    }
+
+    .feature h3 {
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .feature.wide {
+      grid-column: span 2;
+      min-height: 105px;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .feature.wide i {
+      margin: 0 0 0 15px;
+      font-size: 25px;
+    }
+
+    footer {
+      text-align: center;
+      color: #626879;
+      font-size: 11px;
+      margin-top: 38px;
+    }
+
+    @media (max-width: 360px) {
+      body {
+        padding: 18px 13px;
+      }
+
+      .welcome h2 {
+        font-size: 23px;
+      }
+
+      .feature {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header>
+      <div class="brand">
+        <img src="../logo.png" alt="لوگوی هدف">
+        <div>
+          <h1>هدف</h1>
+          <span>هر روز یک قدم جلوتر</span>
+        </div>
+      </div>
+
+      <a class="profile" href="profile.html" aria-label="پروفایل">
+        <i class="fa-solid fa-user"></i>
+      </a>
+    </header>
+
+    <section class="welcome">
+      <h2>به هدف خوش آمدی!</h2>
+      <p>برای پیشرفت آماده‌ای؟ از همین‌جا شروع کن.</p>
+    </section>
+
+    <h2 class="section-title">بخش‌های اپلیکیشن</h2>
+
+    <section class="features">
+
+      <a class="feature" href="goals.html">
+        <div>
+          <i class="fa-solid fa-bullseye"></i>
+          <h3>هدف‌ها</h3>
+          <p>هدف‌هایت را مدیریت کن</p>
+        </div>
+      </a>
+
+      <a class="feature" href="habits.html">
+        <div>
+          <i class="fa-solid fa-calendar-check"></i>
+          <h3>عادت‌ها</h3>
+          <p>عادت‌های خوب بساز</p>
+        </div>
+      </a>
+
+      <a class="feature" href="pico.html">
+        <div>
+          <i class="fa-solid fa-robot"></i>
+          <h3>پیکو AI</h3>
+          <p>با هوش مصنوعی همراه شو</p>
+        </div>
+      </a>
+
+      <a class="feature" href="game-center.html">
+        <div>
+          <i class="fa-solid fa-gamepad"></i>
+          <h3>مرکز بازی</h3>
+          <p>بازی و سرگرمی</p>
+        </div>
+      </a>
+
+      <a class="feature wide" href="../index.html">
+        <i class="fa-solid fa-globe"></i>
+        <div>
+          <h3>وب‌سایت هدف</h3>
+          <p>رفتن به نسخه وب هدف</p>
+        </div>
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+
+    </section>
+
+    <footer>
+      هدف · هر روز یک قدم جلوتر
+    </footer>
+
+  </main>
+</body>
+</html>
