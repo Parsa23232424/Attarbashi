@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
 <title>سایت هدف | هر روز یک قدم جلوتر</title>
-<meta name="description" content="سایت هدف؛ هدف‌های روزانه، بازی آنلاین و ابزارهای کاربردی.">
+<meta name="description" content="سایت هدف؛ برای ساخت هدف‌ها، عادت‌های بهتر و استفاده از ابزارهای کاربردی.">
 <meta name="keywords" content="سایت هدف, هدف روزانه, بازی آنلاین, ابزار آنلاین">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#07090f">
 
 <link rel="canonical" href="https://hadaf.site/">
 <link rel="manifest" href="./manifest.json">
+<script src="https://kit.fontawesome.com/93e2610dd0.js" crossorigin="anonymous"></script>
 
 <meta property="og:title" content="سایت هدف | هر روز یک قدم جلوتر">
-<meta property="og:description" content="هدف روزانه بساز، پیشرفت کن و بازی کن.">
+<meta property="og:description" content="هدف‌هایت را دنبال کن، عادت‌های بهتر بساز و پیشرفتت را ببین.">
 <meta property="og:image" content="https://hadaf.site/logo.png">
 <meta property="og:url" content="https://hadaf.site/">
 <meta property="og:type" content="website">
@@ -56,19 +57,17 @@ button {
 }
 
 .app {
-    width:min(760px,94%);
+    width:min(940px,95%);
     margin:auto;
-    padding:18px 0 50px;
+    padding:14px 0 36px;
 }
-
-/* Header */
 
 .topbar {
     display:flex;
     align-items:center;
     justify-content:space-between;
     gap:15px;
-    margin-bottom:30px;
+    margin-bottom:20px;
     direction:ltr;
 }
 
@@ -142,8 +141,6 @@ button {
     text-overflow:ellipsis;
 }
 
-/* Hero */
-
 .hero {
     margin-bottom:23px;
 }
@@ -177,8 +174,6 @@ button {
     line-height:1.9;
     font-size:13px;
 }
-
-/* Cards */
 
 .card {
     padding:20px;
@@ -275,8 +270,6 @@ button {
     font-weight:800;
 }
 
-/* Sections */
-
 .section {
     padding-top:16px;
     scroll-margin-top:20px;
@@ -299,58 +292,63 @@ button {
     font-size:10px;
 }
 
-/* Games */
-
-.games {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:10px;
-}
-
-.game-card {
-    min-height:150px;
-    padding:16px;
+.game-center-card {
+    min-height:118px;
+    padding:19px;
     display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-    border-radius:21px;
-    border:1px solid var(--border);
+    align-items:center;
+    gap:15px;
+    border-radius:22px;
+    border:1px solid rgba(139,128,255,.22);
     background:
-        radial-gradient(circle at 100% 0%,rgba(103,88,255,.10),transparent 45%),
-        var(--card);
-    cursor:pointer;
-    transition:.2s;
+        radial-gradient(circle at 100% 0%,rgba(103,88,255,.20),transparent 48%),
+        linear-gradient(145deg,rgba(18,22,34,.98),rgba(11,14,22,.98));
+    color:var(--text);
+    text-decoration:none;
+    box-shadow:0 16px 45px rgba(0,0,0,.22);
+    transition:transform .18s ease,border-color .18s ease;
 }
 
-.game-card:active {
-    transform:scale(.97);
+.game-center-card:active {
+    transform:scale(.985);
 }
 
-.game-icon {
-    width:47px;
-    height:47px;
+.game-center-icon {
+    width:58px;
+    height:58px;
+    flex-shrink:0;
     display:flex;
     align-items:center;
     justify-content:center;
-    border-radius:15px;
-    background:rgba(103,88,255,.10);
-    font-size:22px;
+    border-radius:18px;
+    color:#d8d3ff;
+    background:rgba(103,88,255,.16);
+    border:1px solid rgba(139,128,255,.22);
+    font-size:27px;
 }
 
-.game-title {
-    margin-top:18px;
-    font-size:14px;
-    font-weight:800;
+.game-center-copy {
+    min-width:0;
+    flex:1;
 }
 
-.game-sub {
-    margin-top:5px;
+.game-center-copy strong {
+    display:block;
+    font-size:15px;
+}
+
+.game-center-copy span {
+    display:block;
+    margin-top:7px;
     color:var(--muted);
-    font-size:9px;
-    line-height:1.7;
+    font-size:10px;
+    line-height:1.8;
 }
 
-/* Tools */
+.game-center-arrow {
+    color:#a79fff;
+    font-size:18px;
+}
 
 .tools {
     display:grid;
@@ -432,8 +430,6 @@ button {
     font-size:23px;
 }
 
-/* About */
-
 .about {
     margin-top:26px;
     text-align:center;
@@ -477,8 +473,6 @@ footer {
     font-size:10px;
 }
 
-/* Bottom navigation */
-
 .bottom-nav {
     position:fixed;
     z-index:100;
@@ -519,81 +513,38 @@ footer {
     background:rgba(103,88,255,.13);
 }
 
-/* Responsive */
-
 @media(max-width:600px) {
-    .games {
-        grid-template-columns:1fr;
-    }
-
-    .game-card {
-        min-height:105px;
-        flex-direction:row;
-        align-items:center;
-        justify-content:flex-start;
-        gap:13px;
-    }
-
-    .game-title {
-        margin-top:0;
-    }
-
     .tools {
         grid-template-columns:1fr;
     }
 
+    .game-center-card {
+        min-height:105px;
+    }
+}
+
+@media(max-width:420px) {
+    .game-center-card {
+        padding:15px;
+        gap:11px;
+    }
+
+    .game-center-icon {
+        width:50px;
+        height:50px;
+    }
+
+    .top-account-name {
+        max-width:90px;
+    }
+
     .bottom-nav {
-        width:min(570px,96%);
+        width:96%;
         gap:2px;
     }
 
     .nav-item {
         font-size:8px;
-    }
-
-    .nav-item span {
-        font-size:17px;
-    }
-}
-
-@media(max-width:420px) {
-    .app {
-        width:92%;
-    }
-
-    .hero h1 {
-        font-size:34px; 
-    }
-
-    .card {
-        padding:17px;
-    }
-
-    .goal-name {
-        font-size:16px;
-    }
-
-    .top-account-name {
-        max-width:95px;
-        font-size:12px;
-    }
-
-    .brand small {
-        display:none;
-    }
-
-    .bottom-nav {
-        height:66px;
-        padding:6px 5px;
-    }
-
-    .nav-item {
-        font-size:7px;
-    }
-
-    .nav-item span {
-        font-size:16px;
-        margin-bottom:3px;
     }
 }
 </style>
@@ -605,20 +556,22 @@ footer {
 
 <header class="topbar">
 
-    <div class="top-account" onclick="goAccount()">
-        <button class="account-button" aria-label="حساب کاربری"><i class="fa-solid fa-user"></i></button>
-        <div class="top-account-name" id="accountName">مهمان</div>
-    </div>
-
     <div class="brand">
         <div class="logo">
-            <img src="logo.png" alt="لوگوی سایت هدف">
+            <img src="logo.png" alt="لوگوی هدف">
         </div>
 
         <div>
             <strong>هدف</strong>
             <small>هر روز یک قدم جلوتر</small>
         </div>
+    </div>
+
+    <div class="top-account" onclick="goAccount()">
+        <span class="top-account-name" id="accountName">در حال بارگذاری...</span>
+        <button class="account-button" type="button">
+            <i class="fa-solid fa-user"></i>
+        </button>
     </div>
 
 </header>
@@ -633,9 +586,8 @@ footer {
     </h1>
 
     <p>
-        هدفت رو مشخص کن، هر روز ادامه بده،
-        Streak بساز و در کنارش از بازی‌ها
-        و ابزارهای سایت هدف استفاده کن.
+        هدف‌هایت را مشخص کن، عادت‌های خوب بساز
+        و هر روز یک قدم جلوتر برو.
     </p>
 
 </section>
@@ -655,7 +607,7 @@ footer {
 
         <div class="goal-stat fire">
             <strong id="streak">0</strong>
-           <i class="fa-solid fa-fire"></i> Streak
+            <i class="fa-solid fa-fire"></i> Streak
         </div>
 
         <div class="goal-stat best">
@@ -676,68 +628,29 @@ footer {
     >
         رفتن به هدف من
     </button>
-    
+
 </section>
-    <div class="game-card" onclick="goTo('habits.html')">
-    <div class="game-icon"><i class="fa-solid fa-fire"></i></div>
-    <div>
-        <div class="game-title">عادت‌ها</div>
-        <div class="game-sub">عادت‌های خوب بساز و پیشرفت کن!</div>
-    </div>
-    </div>
 
-
-<section class="section" id="games">
+<section class="section" id="gameCenter">
 
     <div class="section-head">
-        <h2>بازی‌ها</h2>
-        <span>یه استراحت کوتاه <i class="fa-solid fa-gamepad"></i></span>
+        <h2><i class="fa-solid fa-gamepad"></i> بازی‌ها</h2>
+        <span>بخش سرگرمی هدف</span>
     </div>
 
-    <div class="games">
-
-        <div class="game-card" onclick="goTo('Game/Car/car.html')">
-            <div class="game-icon"><i class="fa-solid fa-car"></i></div>
-            <div>
-                <div class="game-title">ماشین</div>
-                <div class="game-sub">سرعت و تمرکز</div>
-            </div>
+    <a class="game-center-card" href="game-center.html">
+        <div class="game-center-icon">
+            <i class="fa-solid fa-gamepad"></i>
         </div>
 
-        <div class="game-card" onclick="goTo('3dgame.html')">
-            <div class="game-icon"><i class="fa-solid fa-car"></i></div>
-            <div>
-                <div class="game-title">مسابقه سه‌بعدی</div>
-                <div class="game-sub">وارد دنیای سه‌بعدی شو!</div>
-            </div>
+        <div class="game-center-copy">
+            <strong>رفتن به مرکز بازی‌ها</strong>
+            <span>همه بازی‌های هدف را در یک صفحه پیدا کن</span>
         </div>
 
-        <div class="game-card" onclick="goTo('Game/snake/snake.html')">
-            <div class="game-icon">🐍</div>
-            <div>
-                <div class="game-title">مار</div>
-                <div class="game-sub">رکوردت رو بهتر کن</div>
-            </div>
-        </div>
+        <i class="fa-solid fa-arrow-left game-center-arrow"></i>
+    </a>
 
-        <div class="game-card" onclick="goTo('Game/memory/memory.html')">
-            <div class="game-icon"><i class="fa-solid fa-brain"></i></div>
-            <div>
-                <div class="game-title">حافظه</div>
-                <div class="game-sub">حافظه‌ت رو به چالش بکش</div>
-            </div>
-        </div>
-        </div>
-
-        <div class="game-card" onclick="goTo('pico-lab.html')">
-            <div class="game-icon"><i class="fa-solid fa-vial"></i></div>
-            <div>
-                <div class="game-title">آزمایشگاه پیکو</div>
-                <div class="game-sub">با پیکو حرف بزن و چیزهای جدید کشف کن!</div>
-            </div>
-        </div>
-
-    </div>
 </section>
 
 <section class="section" id="tools">
@@ -768,7 +681,9 @@ footer {
         <div class="tool-card" onclick="goTo('qr.html')">
 
             <div class="tool-info">
-                <div class="tool-icon qr-icon"><i class="fa-solid fa-qrcode"></i></div>
+                <div class="tool-icon qr-icon">
+                    <i class="fa-solid fa-qrcode"></i>
+                </div>
 
                 <div>
                     <div class="tool-title">ساخت کیو آر کد</div>
@@ -780,6 +695,7 @@ footer {
         </div>
 
     </div>
+
 </section>
 
 <section class="about">
@@ -793,7 +709,8 @@ footer {
     </p>
 
     <button class="logout download-button" onclick="location.href='download.html'">
-        📱 دانلود اپلیکیشن هدف
+        <i class="fa-solid fa-download"></i>
+        دانلود اپلیکیشن هدف
     </button>
 
     <button
@@ -825,19 +742,14 @@ footer {
         هدف من
     </button>
 
-    <button class="nav-item" onclick="scrollToSection('games')">
-        <span><i class="fa-solid fa-gamepad"></i></span>
-        بازی‌ها
-    </button>
-
     <button class="nav-item" onclick="scrollToSection('tools')">
         <span><i class="fa-solid fa-screwdriver-wrench"></i></span>
         ابزارها
     </button>
 
-    <button class="nav-item" onclick="location.href='3dgame.html'">
-        <span><i class="fa-solid fa-car"></i></span>
-        بازی سه‌بعدی
+    <button class="nav-item" onclick="location.href='game-center.html'">
+        <span><i class="fa-solid fa-gamepad"></i></span>
+        مرکز بازی‌ها
     </button>
 
     <button class="nav-item" onclick="location.href='pico-lab.html'">
@@ -846,17 +758,10 @@ footer {
     </button>
 
 </nav>
-    <script src="https://kit.fontawesome.com/93e2610dd0.js" crossorigin="anonymous"></script>
-
 
 <script>
-
-/* Hadaf API V2 */
-
 const API_URL =
 "https://script.google.com/macros/s/AKfycbxA6cb5J_oVT-qqsEqfPhTIHT6H9uqIWAzs0lRqA64sfpZ9ElmcjzVbBCFkf1Q5GGrihQ/exec";
-
-/* USER */
 
 function getUser() {
     try {
@@ -875,8 +780,6 @@ function getAccessToken() {
     const user = getUser();
     return user?.access_token || "";
 }
-
-/* ACCOUNT */
 
 function showAccount() {
     const user = getUser();
@@ -922,10 +825,7 @@ function logout() {
     location.href = "login.html";
 }
 
-/* API REQUEST */
-
 async function callAPI(data) {
-
     const accessToken = getAccessToken();
 
     if (!accessToken) {
@@ -934,16 +834,13 @@ async function callAPI(data) {
 
     const response = await fetch(API_URL, {
         method:"POST",
-
         headers:{
             "Content-Type":"text/plain;charset=UTF-8"
         },
-
         body:JSON.stringify({
             ...data,
             access_token:accessToken
         }),
-
         cache:"no-store",
         redirect:"follow"
     });
@@ -977,10 +874,7 @@ async function callAPI(data) {
     return result;
 }
 
-/* GOALS */
-
 function extractGoals(result) {
-
     if (Array.isArray(result.data)) {
         return result.data;
     }
@@ -997,7 +891,6 @@ function extractGoals(result) {
 }
 
 async function loadGoal() {
-
     const goalName = document.getElementById("goalName");
     const streak = document.getElementById("streak");
     const bestStreak = document.getElementById("bestStreak");
@@ -1007,16 +900,13 @@ async function loadGoal() {
 
     if (!user || !getAccessToken()) {
         goalName.textContent = "برای ساخت هدف وارد حساب شو";
-
         streak.textContent = "0";
         bestStreak.textContent = "0";
         totalDays.textContent = "0";
-
         return;
     }
 
     try {
-
         const result = await callAPI({
             action:"getGoals"
         });
@@ -1025,11 +915,9 @@ async function loadGoal() {
 
         if (!goals.length) {
             goalName.textContent = "هنوز هدفی نساختی";
-
             streak.textContent = "0";
             bestStreak.textContent = "0";
             totalDays.textContent = "0";
-
             return;
         }
 
@@ -1051,18 +939,14 @@ async function loadGoal() {
             Number(goal.totalDays || goal.total_days || 0);
 
     } catch(error) {
-
         console.error("Hadaf Goals API:", error);
 
         goalName.textContent = "مشکل در دریافت هدف";
-
         streak.textContent = "0";
         bestStreak.textContent = "0";
         totalDays.textContent = "0";
     }
 }
-
-/* NAVIGATION */
 
 function goTo(path) {
     location.href = path;
@@ -1077,7 +961,6 @@ function openResalat() {
 }
 
 function goHome() {
-
     window.scrollTo({
         top:0,
         behavior:"smooth"
@@ -1087,7 +970,6 @@ function goHome() {
 }
 
 function scrollToSection(id) {
-
     const section = document.getElementById(id);
 
     if (!section) return;
@@ -1102,7 +984,6 @@ function scrollToSection(id) {
 }
 
 function setActiveNav(index) {
-
     const items = document.querySelectorAll(".nav-item");
 
     items.forEach(function(item) {
@@ -1114,29 +995,18 @@ function setActiveNav(index) {
     }
 }
 
-/* START */
-
 document.addEventListener("DOMContentLoaded",function() {
-
     showAccount();
     loadGoal();
-
 });
 
-/* PWA */
-
 if ("serviceWorker" in navigator) {
-
     window.addEventListener("load",() => {
-
         navigator.serviceWorker.register("./sw.js")
         .then(() => console.log("Hadaf PWA فعال شد"))
         .catch(error => console.error("خطای PWA:",error));
-
     });
-
 }
-
 </script>
 
 </body>
