@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090f">
+<title>مرکز بازی‌ها | هدف</title>
+<script src="https://kit.fontawesome.com/93e2610dd0.js" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#07090f;--card:#121622;--border:rgba(255,255,255,.08);--text:#f8fafc;--muted:#929bad;--purple:#6758ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;padding:20px 0 40px;color:var(--text);font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:radial-gradient(circle at 85% 0%,rgba(103,88,255,.18),transparent 30%),var(--bg)}
+.page{width:min(900px,94%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+.back{width:43px;height:43px;display:grid;place-items:center;border:1px solid var(--border);border-radius:14px;color:white;background:#ffffff08;text-decoration:none;font-size:18px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#6758ff20;color:#c8c2ff;font-size:21px}
+.brand strong{display:block;font-size:16px}
+.brand small{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+.hero{margin-bottom:23px}
+.badge{display:inline-block;padding:7px 11px;border-radius:999px;background:#6758ff18;border:1px solid #6758ff44;color:#c9c3ff;font-size:10px}
+h1{margin:13px 0 8px;font-size:clamp(29px,7vw,42px)}
+.hero p{margin:0;color:var(--muted);font-size:12px;line-height:1.9}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.game{min-height:190px;padding:21px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--border);border-radius:21px;background:linear-gradient(145deg,#171b2b,#0d111c);color:var(--text);text-decoration:none;transition:transform .16s,border-color .16s}
+.game:active{transform:scale(.98);border-color:#8b80ff}
+.icon{width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:#6758ff20;color:#c9c3ff;font-size:27px}
+.game strong{display:block;margin-top:17px;font-size:16px}
+.game small{display:block;margin-top:6px;color:var(--muted);font-size:12px;line-height:1.8}
+.tag{display:inline-flex;align-self:flex-start;margin-top:10px;padding:5px 8px;border-radius:8px;background:#22c55e14;color:#86efac;font-size:9px}
+footer{text-align:center;margin-top:28px;color:#697386;font-size:10px}
+@media(max-width:480px){.games{grid-template-columns:1fr}.game{min-height:125px;display:grid;grid-template-columns:50px 1fr;column-gap:13px;align-items:center}.game .icon{grid-row:1/3}.game strong{margin-top:0}.game small{margin-top:5px}.tag{grid-column:2}}
+</style>
+</head>
+<body>
+<main class="page">
+<header>
+  <div class="brand">
+    <div class="brand-icon"><i class="fa-solid fa-gamepad"></i></div>
+    <div><strong>هدف</strong><small>Game Center</small></div>
+  </div>
+  <a class="back" href="index.html" aria-label="بازگشت به خانه" title="خانه"><i class="fa-solid fa-house"></i></a>
+</header>
+
+<section class="hero">
+  <span class="badge"><i class="fa-solid fa-gamepad"></i> مرکز بازی‌ها</span>
+  <h1>وقت بازیه! 🎮</h1>
+  <p>یک بازی انتخاب کن و رکورد خودت را بهتر کن.</p>
+</section>
+
+<section class="games" aria-label="فهرست بازی‌ها">
+  <a class="game" href="Game/Car/car.html">
+    <span class="icon"><i class="fa-solid fa-car-side"></i></span>
+    <span><strong>ماشین‌بازی دو‌بعدی</strong><small>از ماشین‌های دیگر سبقت بگیر و تصادف نکن.</small><span class="tag">2D Racing</span></span>
+  </a>
+
+  <a class="game" href="3dgame.html">
+    <span class="icon"><i class="fa-solid fa-flag-checkered"></i></span>
+    <span><strong>مسابقه نئونی سه‌بعدی</strong><small>در پیست‌های نئونی رانندگی کن و ماشین باز کن.</small><span class="tag">3D Racing</span></span>
+  </a>
+
+  <a class="game" href="Game/snake/snake.html">
+    <span class="icon"><i class="fa-solid fa-worm"></i></span>
+    <span><strong>بازی مار</strong><small>غذا جمع کن و رکوردت را بالا ببر.</small><span class="tag">Arcade</span></span>
+  </a>
+
+  <a class="game" href="Game/memory/memory.html">
+    <span class="icon"><i class="fa-solid fa-brain"></i></span>
+    <span><strong>بازی حافظه</strong><small>جفت کارت‌های مشابه را پیدا کن.</small><span class="tag">Puzzle</span></span>
+  </a>
+
+  <a class="game" href="pico-lab.html">
+    <span class="icon"><i class="fa-solid fa-flask"></i></span>
+    <span><strong>آزمایشگاه پیکو</strong><small>با پیکو آزمایش کن و چیزهای تازه کشف کن.</small><span class="tag">Explore</span></span>
+  </a>
+</section>
+
+<footer>سایت هدف • هر روز یک قدم جلوتر</footer>
+</main>
+</body>
+</html>
