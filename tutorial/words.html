@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بازی کلمه‌ها | آموزش هدف</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,sans-serif;
+ background:#07090f;
+ color:#fff;
+ min-height:100vh;
+ padding:20px;
+}
+.container{max-width:750px;margin:auto}
+header{text-align:center;margin:20px 0 30px}
+.logo{color:#8b7dff;font-size:14px;font-weight:bold}
+h1{font-size:27px;margin:12px 0}
+header p{color:#9295a7;font-size:14px}
+.panel{
+ background:#10131f;
+ border:1px solid #25283b;
+ border-radius:20px;
+ padding:20px;
+ margin-bottom:18px;
+}
+.stats{display:flex;justify-content:space-between;align-items:center}
+.stat{color:#a5a8b8;font-size:13px}
+.stat strong{display:block;color:#fff;font-size:23px;margin-top:6px}
+.progress{
+ height:9px;background:#25283b;
+ border-radius:20px;overflow:hidden;margin-top:18px
+}
+#progressBar{
+ height:100%;width:0%;
+ background:linear-gradient(90deg,#5146da,#a18aff);
+ transition:.3s
+}
+h2{font-size:17px;margin:5px 0 15px}
+.words,.meanings{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+button{
+ font-family:inherit;cursor:pointer;color:#fff;
+ transition:.2s
+}
+.word,.meaning{
+ background:#171b2b;border:1px solid #30344b;
+ border-radius:13px;padding:17px 10px;
+ font-size:16px;min-height:65px
+}
+.word:hover,.meaning:hover{border-color:#8172ff}
+.word.selected,.meaning.selected{
+ background:#29234e;border-color:#8574ff
+}
+.word.done,.meaning.done{
+ background:#123326;border-color:#22c55e;color:#86efac
+}
+.meaning{font-size:13px;line-height:2;text-align:right}
+button:disabled{cursor:default}
+#message{
+ text-align:center;margin-top:18px;
+ padding:14px;border-radius:12px;
+ background:#171b2b;color:#b9b4ff;
+ line-height:2;min-height:48px
+}
+#restart{
+ width:100%;margin-top:17px;padding:14px;
+ background:#5146da;border:0;border-radius:12px;
+ font-size:15px;font-weight:bold
+}
+#restart:hover{background:#6758ff}
+footer{text-align:center;color:#686c7e;font-size:12px;margin:25px}
+@media(max-width:420px){
+ body{padding:12px}
+ .panel{padding:15px}
+ .word{font-size:14px}
+ .meaning{font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">✦ آموزش هدف</div>
+ <h1>بازی کلمه‌ها</h1>
+ <p>کلمه‌ها را به معنی درستشان وصل کن!</p>
+</header>
+
+<div class="panel">
+ <div class="stats">
+  <div class="stat">امتیاز<strong id="score">۰</strong></div>
+  <div class="stat">پیشرفت<strong id="count">۰ از ۴</strong></div>
+ </div>
+ <div class="progress"><div id="progressBar"></div></div>
+</div>
+
+<div class="panel">
+ <h2>۱. یک کلمه انتخاب کن</h2>
+ <div class="words" id="words"></div>
+</div>
+
+<div class="panel">
+ <h2>۲. معنی درست را انتخاب کن</h2>
+ <div class="meanings" id="meanings"></div>
+ <div id="message">برای شروع، یک کلمه انتخاب کن.</div>
+ <button id="restart">شروع دوباره ↻</button>
+</div>
+
+<footer>Hadaf Tutorial | هر روز یک قدم جلوتر</footer>
+</div>
+
+<script>
+const data=[
+ {word:"خط‌کش",meaning:"وسیله‌ای است که با آن خط می‌کشند."},
+ {word:"میخ‌کش",meaning:"وسیله‌ای است که با آن میخ را از تخته بیرون می‌کشند."},
+ {word:"دودکش",meaning:"وسیله‌ای است که دود را بیرون می‌برد."},
+ {word:"بارکش",meaning:"وسیله‌ای است که بار می‌کشد."}
+];
+
+let selected=null;
+let matched=[];
+let score=0;
+
+const wordsBox=document.getElementById("words");
+const meaningsBox=document.getElementById("meanings");
+const message=document.getElementById("message");
+
+function shuffle(array){
+ return [...array].sort(()=>Math.random()-.5);
+}
+
+function render(){
+ wordsBox.innerHTML="";
+ meaningsBox.innerHTML="";
+
+ shuffle(data).forEach(item=>{
+  const button=document.createElement("button");
+  button.className="word";
+  button.textContent=item.word;
+
+  if(matched.includes(item.word)){
+   button.classList.add("done");
+   button.disabled=true;
+  }
+
+  if(selected===item.word)button.classList.add("selected");
+
+  button.onclick=()=>{
+   selected=item.word;
+   message.textContent="حالا معنی درست را انتخاب کن.";
+   render();
+  };
+  wordsBox.appendChild(button);
+ });
+
+ shuffle(data).forEach(item=>{
+  const button=document.createElement("button");
+  button.className="meaning";
+  button.textContent=item.meaning;
+
+  if(matched.includes(item.word)){
+   button.classList.add("done");
+   button.disabled=true;
+  }
+
+  button.onclick=()=>{
+   if(!selected)return;
+
+   if(selected===item.word){
+    matched.push(item.word);
+    score+=25;
+    message.textContent="آفرین! جواب درست بود 🎉";
+    selected=null;
+    update();
+    render();
+
+    if(matched.length===4){
+     message.textContent="🏆 تبریک! همه کلمه‌ها را درست وصل کردی!";
+    }
+   }else{
+    message.textContent="❌ اشتباه بود! دوباره تلاش کن.";
+    selected=null;
+    render();
+   }
+  };
+  meaningsBox.appendChild(button);
+ });
+}
+
+function update(){
+ document.getElementById("score").textContent=score;
+ document.getElementById("count").textContent=matched.length+" از ۴";
+ document.getElementById("progressBar").style.width=(matched.length*25)+"%";
+}
+
+function restart(){
+ selected=null;
+ matched=[];
+ score=0;
+ update();
+ message.textContent="برای شروع، یک کلمه انتخاب کن.";
+ render();
+}
+
+document.getElementById("restart").onclick=restart;
+
+render();
+</script>
+</body>
+</html>
