@@ -8,81 +8,59 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Tahoma,sans-serif;
- background:#07090f;
- color:#fff;
- min-height:100vh;
- padding:20px;
+ margin:0;padding:20px;min-height:100vh;
+ background:#07090f;color:white;
+ font-family:Tahoma,sans-serif
 }
 .container{max-width:750px;margin:auto}
 header{text-align:center;margin:20px 0 30px}
-.logo{color:#8b7dff;font-size:14px;font-weight:bold}
-h1{font-size:27px;margin:12px 0}
-header p{color:#9295a7;font-size:14px}
+.logo{color:#8b7dff;font-weight:bold}
+h1{font-size:27px}
+header p,.stat{color:#999caf;font-size:13px}
 .panel{
- background:#10131f;
- border:1px solid #25283b;
- border-radius:20px;
- padding:20px;
- margin-bottom:18px;
+ background:#10131f;border:1px solid #25283b;
+ border-radius:20px;padding:20px;margin-bottom:18px
 }
-.stats{display:flex;justify-content:space-between;align-items:center}
-.stat{color:#a5a8b8;font-size:13px}
-.stat strong{display:block;color:#fff;font-size:23px;margin-top:6px}
-.progress{
- height:9px;background:#25283b;
- border-radius:20px;overflow:hidden;margin-top:18px
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{
+ background:#171b2b;border-radius:13px;
+ padding:13px;text-align:center
 }
-#progressBar{
- height:100%;width:0%;
- background:linear-gradient(90deg,#5146da,#a18aff);
- transition:.3s
-}
-h2{font-size:17px;margin:5px 0 15px}
+.stat strong{display:block;color:white;font-size:22px;margin-top:8px}
+.progress{height:8px;background:#25283b;border-radius:20px;margin-top:17px;overflow:hidden}
+#progressBar{height:100%;width:0;background:#8172ff;transition:.3s}
+h2{font-size:16px;margin:5px 0 15px}
 .words,.meanings{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-button{
- font-family:inherit;cursor:pointer;color:#fff;
- transition:.2s
-}
+button{font-family:inherit;color:white;cursor:pointer;transition:.2s}
 .word,.meaning{
  background:#171b2b;border:1px solid #30344b;
- border-radius:13px;padding:17px 10px;
- font-size:16px;min-height:65px
+ border-radius:13px;padding:16px 10px;min-height:65px
 }
-.word:hover,.meaning:hover{border-color:#8172ff}
-.word.selected,.meaning.selected{
- background:#29234e;border-color:#8574ff
-}
+.word{font-size:16px}
+.meaning{text-align:right;font-size:13px;line-height:2}
+.word.selected{background:#29234e;border-color:#8574ff}
 .word.done,.meaning.done{
  background:#123326;border-color:#22c55e;color:#86efac
 }
-.meaning{font-size:13px;line-height:2;text-align:right}
 button:disabled{cursor:default}
 #message{
- text-align:center;margin-top:18px;
- padding:14px;border-radius:12px;
- background:#171b2b;color:#b9b4ff;
- line-height:2;min-height:48px
+ text-align:center;margin-top:17px;padding:14px;
+ background:#171b2b;border-radius:12px;
+ color:#c1baff;line-height:2
 }
 #restart{
- width:100%;margin-top:17px;padding:14px;
- background:#5146da;border:0;border-radius:12px;
- font-size:15px;font-weight:bold
+ width:100%;margin-top:15px;padding:14px;
+ background:#5146da;border:0;border-radius:12px;font-weight:bold
 }
 #restart:hover{background:#6758ff}
+#result{display:none;text-align:center;margin-top:15px}
+#result h2{color:#4ade80;font-size:22px}
 footer{text-align:center;color:#686c7e;font-size:12px;margin:25px}
-@media(max-width:420px){
- body{padding:12px}
- .panel{padding:15px}
- .word{font-size:14px}
- .meaning{font-size:12px}
-}
+@media(max-width:420px){body{padding:12px}.panel{padding:15px}}
 </style>
 </head>
 <body>
 <div class="container">
-
 <header>
  <div class="logo">✦ آموزش هدف</div>
  <h1>بازی کلمه‌ها</h1>
@@ -91,8 +69,9 @@ footer{text-align:center;color:#686c7e;font-size:12px;margin:25px}
 
 <div class="panel">
  <div class="stats">
-  <div class="stat">امتیاز<strong id="score">۰</strong></div>
-  <div class="stat">پیشرفت<strong id="count">۰ از ۴</strong></div>
+  <div class="stat">⭐ امتیاز<strong id="score">۰</strong></div>
+  <div class="stat">⏱️ زمان<strong id="timer">۰۰:۰۰</strong></div>
+  <div class="stat">🎯 پاسخ درست<strong id="count">۰ از ۴</strong></div>
  </div>
  <div class="progress"><div id="progressBar"></div></div>
 </div>
@@ -106,9 +85,13 @@ footer{text-align:center;color:#686c7e;font-size:12px;margin:25px}
  <h2>۲. معنی درست را انتخاب کن</h2>
  <div class="meanings" id="meanings"></div>
  <div id="message">برای شروع، یک کلمه انتخاب کن.</div>
- <button id="restart">شروع دوباره ↻</button>
+ <div id="result">
+  <h2>🏆 آفرین! بازی تمام شد!</h2>
+  <p id="finalScore"></p>
+  <p id="finalTime"></p>
+ </div>
+ <button id="restart">🔄 شروع دوباره</button>
 </div>
-
 <footer>Hadaf Tutorial | هر روز یک قدم جلوتر</footer>
 </div>
 
@@ -123,10 +106,31 @@ const data=[
 let selected=null;
 let matched=[];
 let score=0;
+let seconds=0;
+let started=false;
+let interval=null;
 
 const wordsBox=document.getElementById("words");
 const meaningsBox=document.getElementById("meanings");
 const message=document.getElementById("message");
+
+const fa=n=>n.toLocaleString("fa-IR");
+
+function formatTime(s){
+ const m=Math.floor(s/60);
+ const sec=s%60;
+ return fa(m.toString().padStart(2,"0"))+":"+
+ fa(sec.toString().padStart(2,"0"));
+}
+
+function startTimer(){
+ if(started)return;
+ started=true;
+ interval=setInterval(()=>{
+  seconds++;
+  document.getElementById("timer").textContent=formatTime(seconds);
+ },1000);
+}
 
 function shuffle(array){
  return [...array].sort(()=>Math.random()-.5);
@@ -149,6 +153,7 @@ function render(){
   if(selected===item.word)button.classList.add("selected");
 
   button.onclick=()=>{
+   startTimer();
    selected=item.word;
    message.textContent="حالا معنی درست را انتخاب کن.";
    render();
@@ -168,20 +173,27 @@ function render(){
 
   button.onclick=()=>{
    if(!selected)return;
+   startTimer();
 
    if(selected===item.word){
     matched.push(item.word);
     score+=25;
-    message.textContent="آفرین! جواب درست بود 🎉";
+    message.textContent="🎉 آفرین! ۲۵ امتیاز گرفتی!";
     selected=null;
     update();
     render();
 
     if(matched.length===4){
-     message.textContent="🏆 تبریک! همه کلمه‌ها را درست وصل کردی!";
+     clearInterval(interval);
+     document.getElementById("result").style.display="block";
+     document.getElementById("finalScore").textContent=
+      "امتیاز نهایی: "+fa(score)+" از ۱۰۰";
+     document.getElementById("finalTime").textContent=
+      "زمان پایان: "+formatTime(seconds);
+     message.textContent="تمام کلمه‌ها را درست وصل کردی!";
     }
    }else{
-    message.textContent="❌ اشتباه بود! دوباره تلاش کن.";
+    message.textContent="❌ اشتباه بود! دوباره امتحان کن.";
     selected=null;
     render();
    }
@@ -191,22 +203,29 @@ function render(){
 }
 
 function update(){
- document.getElementById("score").textContent=score;
- document.getElementById("count").textContent=matched.length+" از ۴";
- document.getElementById("progressBar").style.width=(matched.length*25)+"%";
+ document.getElementById("score").textContent=fa(score);
+ document.getElementById("count").textContent=
+ fa(matched.length)+" از ۴";
+ document.getElementById("progressBar").style.width=
+ (matched.length*25)+"%";
 }
 
 function restart(){
+ clearInterval(interval);
  selected=null;
  matched=[];
  score=0;
- update();
+ seconds=0;
+ started=false;
+ interval=null;
+ document.getElementById("timer").textContent="۰۰:۰۰";
+ document.getElementById("result").style.display="none";
  message.textContent="برای شروع، یک کلمه انتخاب کن.";
+ update();
  render();
 }
 
 document.getElementById("restart").onclick=restart;
-
 render();
 </script>
 </body>
